@@ -1924,6 +1924,162 @@ DIAGRAMS.append({
     """
 })
 
+# Fig 19: 電阻、電容數值怎麼計算？（色碼／三位數讀法、單位換算階梯 × 串並聯公式完整圖解）
+DIAGRAMS.append({
+    "name": "fig19-resistor-capacitor-calc",
+    "width": 1280,
+    "height": 850,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 19｜電阻、電容數值怎麼算？外觀讀數算法、單位換算 × 串聯／並聯計算公式</h1>
+          <p>高中數學就夠用！學會「四環／五環色碼」、「SMD 103 / 4R7」、「電容 104 變 0.1μF」以及缺零件時串聯並聯怎麼湊數值</p>
+        </div>
+        <span class="banner-tag">FIG. 19 數值與串並聯計算</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <!-- Top Row: Reading Calculations (Resistor vs Capacitor) -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <!-- Left: Resistor Value Calculation -->
+          <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px;">
+            <strong style="font-size:14.5px; color:#1d4ed8;">1. 電阻值怎麼算？（色碼算法 ＋ 貼片數字 ＋ R 小數點）</strong>
+            <div style="margin-top:6px; background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; font-size:11.5px; line-height:1.55;">
+              <strong style="color:#0369a1;">🎨 色碼記憶口訣：</strong><code>黑0 棕1 紅2 橙3 黃4 綠5 藍6 紫7 灰8 白9</code>（誤差：金±5%、銀±10%、棕±1%）<br>
+              • <strong>四環電阻</strong> ＝ 前 2 碼數字 × 第 3 環 (幾個 0)：如 <code>棕(1) 黑(0) 紅(×100) 金</code> ＝ <strong>10 × 100 = 1,000Ω (1kΩ)</strong><br>
+              • <strong>五環精密電阻</strong> ＝ 前 3 碼 × 第 4 環：如 <code>棕(1) 黑(0) 黑(0) 紅(×100) 棕</code> ＝ <strong>100 × 100 = 10kΩ (±1%)</strong>
+            </div>
+            <div style="margin-top:8px; background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; font-size:11.5px; line-height:1.55;">
+              <strong style="color:#0369a1;">🔢 貼片 SMD 數字與「R」當小數點算法：</strong><br>
+              • <strong>3 位數（前兩碼＋幾個 0）</strong>：<code>103</code> ＝ 10 加 3 個 0 = <strong>10,000Ω (10kΩ)</strong>；<code>472</code> ＝ <strong>4.7kΩ</strong><br>
+              • <strong>4 位數精密</strong>：<code>1002</code> ＝ 100 加 2 個 0 = <strong>10,000Ω (10kΩ)</strong><br>
+              • <strong>字母「R」直接就是小數點！</strong> <code>4R7</code> ＝ <strong>4.7 Ω</strong>；<code>R22</code> ＝ <strong>0.22 Ω</strong>；<code>2R0</code> ＝ <strong>2.0 Ω</strong>
+            </div>
+            <div style="margin-top:7px; background:#dbeafe; border-radius:6px; padding:5px 10px; font-size:11.5px; font-weight:800; color:#1e3a8a;">
+              📏 歐姆單位換算（每階 1,000 倍）：<code>1 MΩ (百萬歐姆) ＝ 1,000 kΩ ＝ 1,000,000 Ω</code>
+            </div>
+          </div>
+
+          <!-- Right: Capacitor Value Calculation -->
+          <div style="background:#fdf2f8; border:2px solid #db2777; border-radius:12px; padding:12px 14px;">
+            <strong style="font-size:14.5px; color:#be185d;">2. 電容值怎麼算？（三位數 104 ➔ pF / nF / μF 三秒換算）</strong>
+            <div style="margin-top:6px; background:#fff; border:1px solid #fbcfe8; border-radius:8px; padding:8px 10px; font-size:11.5px; line-height:1.55;">
+              <strong style="color:#be185d;">💡 核心鐵則：三位數基本單位固定是「pF (皮法)」！</strong><br>
+              • <strong>算法</strong>：<code>104</code> ＝ 前兩碼 <strong>10</strong> ＋ 後面補 <strong>4 個 0</strong> ＝ <strong>100,000 pF</strong><br>
+              • <strong>連續除以 1,000 換大單位</strong>：<code>100,000 pF</code> ➔ <code>100 nF</code> ➔ <strong>0.1 μF (微法)</strong>！<br>
+              • <strong>快算對照</strong>：<code>101=100pF</code> ｜ <code>102=1nF (0.001μF)</code> ｜ <code>103=10nF (0.01μF)</code> ｜ <code>474=0.47μF</code>
+            </div>
+            <div style="margin-top:8px; background:#fff; border:1px solid #fbcfe8; border-radius:8px; padding:8px 10px; font-size:11.5px; line-height:1.55;">
+              <strong style="color:#be185d;">🔤 英文單位「μ / n / p」直接當小數點：</strong><br>
+              • <code>4μ7</code> ＝ <strong>4.7 μF</strong> ｜ <code>2n2</code> ＝ <strong>2.2 nF</strong> ｜ <code>4p7</code> ＝ <strong>4.7 pF</strong><br>
+              • <strong>大型圓筒電容</strong>：直接把數值印在皮上，例如 <code>470 μF 35V</code>（完全不需換算！）
+            </div>
+            <div style="margin-top:7px; background:#fce7f3; border-radius:6px; padding:5px 10px; font-size:11.5px; font-weight:800; color:#831843;">
+              📏 電容單位換算（每階 1,000 倍）：<code>1 μF (微法) ＝ 1,000 nF (奈法) ＝ 1,000,000 pF (皮法)</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Series vs Parallel Math (SVG Visuals!) -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <!-- Left: Resistor Series vs Parallel -->
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:12px; padding:12px 14px;">
+            <strong style="font-size:14.5px; color:#15803d;">3. 電阻 串聯 vs 並聯 計算（想像：水管變長還是多開一條路？）</strong>
+            <svg viewBox="0 0 560 198" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; margin-top:6px; display:block;">
+              <!-- Top half: Series -->
+              <text x="16" y="24" fill="#15803d" font-size="12" font-weight="bold">① 電阻串聯（一條接一條 ➔ 阻礙變大）</text>
+              <line x1="20" y1="54" x2="70" y2="54" stroke="#0f172a" stroke-width="3"/>
+              <rect x="70" y="38" width="76" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="108" y="59" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">R1 = 10Ω</text>
+              <line x1="146" y1="54" x2="180" y2="54" stroke="#0f172a" stroke-width="3"/>
+              <rect x="180" y="38" width="76" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="218" y="59" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">R2 = 10Ω</text>
+              <line x1="256" y1="54" x2="292" y2="54" stroke="#0f172a" stroke-width="3"/>
+              <!-- Formula Series -->
+              <rect x="305" y="14" width="242" height="72" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+              <text x="426" y="36" fill="#15803d" font-size="12.5" font-weight="bold" text-anchor="middle">R總 ＝ R1 ＋ R2</text>
+              <text x="426" y="56" fill="#0f172a" font-size="11.5" text-anchor="middle">例：10Ω ＋ 10Ω ＝ 20 Ω</text>
+              <text x="426" y="75" fill="#475569" font-size="10" text-anchor="middle">✓ 直接相加！欠缺 20Ω 可用兩顆 10Ω 串起來</text>
+
+              <!-- Divider -->
+              <line x1="15" y1="96" x2="545" y2="96" stroke="#e2e8f0" stroke-width="1.5"/>
+
+              <!-- Bottom half: Parallel -->
+              <text x="16" y="116" fill="#0369a1" font-size="12" font-weight="bold">② 電阻並聯（開兩條路 ➔ 變好通、阻值變小！）</text>
+              <line x1="20" y1="152" x2="70" y2="152" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="132" x2="70" y2="174" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="132" x2="115" y2="132" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="174" x2="115" y2="174" stroke="#0f172a" stroke-width="3"/>
+              <rect x="115" y="118" width="90" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="160" y="135" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">R1 = 10Ω</text>
+              <rect x="115" y="160" width="90" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="160" y="177" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">R2 = 10Ω</text>
+              <line x1="205" y1="132" x2="250" y2="132" stroke="#0f172a" stroke-width="3"/>
+              <line x1="205" y1="174" x2="250" y2="174" stroke="#0f172a" stroke-width="3"/>
+              <line x1="250" y1="132" x2="250" y2="174" stroke="#0f172a" stroke-width="3"/>
+              <line x1="250" y1="152" x2="292" y2="152" stroke="#0f172a" stroke-width="3"/>
+              <!-- Formula Parallel -->
+              <rect x="305" y="110" width="242" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+              <text x="426" y="131" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">R總 ＝ (R1 × R2) ÷ (R1 ＋ R2)</text>
+              <text x="426" y="151" fill="#0f172a" font-size="11.5" text-anchor="middle">例：(10×10)÷(10+10) ＝ 5 Ω</text>
+              <text x="426" y="169" fill="#dc2626" font-size="10.2" font-weight="bold" text-anchor="middle">⚡ 速記：兩顆相同電阻並聯 ＝ 變一半！</text>
+              <text x="426" y="182" fill="#475569" font-size="9.5" text-anchor="middle">(而且總承受瓦數加倍，分流散熱超好用！)</text>
+            </svg>
+          </div>
+
+          <!-- Right: Capacitor Parallel vs Series -->
+          <div style="background:#fffbeb; border:2px solid #d97706; border-radius:12px; padding:12px 14px;">
+            <strong style="font-size:14.5px; color:#b45309;">4. 電容 並聯 vs 串聯 計算（⚠️ 與電阻完全相反！想像成裝水水桶）</strong>
+            <svg viewBox="0 0 560 198" width="100%" style="background:#fff; border:1px solid #fde68a; border-radius:8px; margin-top:6px; display:block;">
+              <!-- Top half: Cap Parallel (ADDS!) -->
+              <text x="16" y="24" fill="#15803d" font-size="12" font-weight="bold">① 電容並聯（兩個水桶並排 ➔ 容量直接相加！）</text>
+              <line x1="20" y1="54" x2="70" y2="54" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="34" x2="70" y2="76" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="34" x2="115" y2="34" stroke="#0f172a" stroke-width="3"/>
+              <line x1="70" y1="76" x2="115" y2="76" stroke="#0f172a" stroke-width="3"/>
+              <rect x="115" y="22" width="100" height="24" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="165" y="38" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">100μF / 25V</text>
+              <rect x="115" y="64" width="100" height="24" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="165" y="80" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">100μF / 25V</text>
+              <line x1="215" y1="34" x2="255" y2="34" stroke="#0f172a" stroke-width="3"/>
+              <line x1="215" y1="76" x2="255" y2="76" stroke="#0f172a" stroke-width="3"/>
+              <line x1="255" y1="34" x2="255" y2="76" stroke="#0f172a" stroke-width="3"/>
+              <line x1="255" y1="54" x2="292" y2="54" stroke="#0f172a" stroke-width="3"/>
+              <rect x="305" y="14" width="242" height="72" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+              <text x="426" y="36" fill="#15803d" font-size="12.5" font-weight="bold" text-anchor="middle">C總 ＝ C1 ＋ C2</text>
+              <text x="426" y="56" fill="#0f172a" font-size="11.5" text-anchor="middle">例：100μF ＋ 100μF ＝ 200 μF</text>
+              <text x="426" y="75" fill="#475569" font-size="10" text-anchor="middle">✓ 耐壓不變(取最低 25V)，電源板加大容量最常用!</text>
+
+              <!-- Divider -->
+              <line x1="15" y1="96" x2="545" y2="96" stroke="#e2e8f0" stroke-width="1.5"/>
+
+              <!-- Bottom half: Cap Series (HALVES cap, DOUBLES voltage!) -->
+              <text x="16" y="116" fill="#b45309" font-size="12" font-weight="bold">② 電容串聯（頭尾相接 ➔ 容量變小，但耐壓變高！）</text>
+              <line x1="20" y1="152" x2="62" y2="152" stroke="#0f172a" stroke-width="3"/>
+              <rect x="62" y="136" width="95" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="109" y="156" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">100μF/25V</text>
+              <line x1="157" y1="152" x2="180" y2="152" stroke="#0f172a" stroke-width="3"/>
+              <rect x="180" y="136" width="95" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="227" y="156" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">100μF/25V</text>
+              <line x1="275" y1="152" x2="295" y2="152" stroke="#0f172a" stroke-width="3"/>
+              <rect x="305" y="110" width="242" height="78" rx="8" fill="#fefce8" stroke="#eab308"/>
+              <text x="426" y="131" fill="#a16207" font-size="12" font-weight="bold" text-anchor="middle">C總 ＝ (C1 × C2) ÷ (C1 ＋ C2)</text>
+              <text x="426" y="151" fill="#0f172a" font-size="11.5" text-anchor="middle">容量：(100×100)÷200 ＝ 50 μF</text>
+              <text x="426" y="169" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ 但耐壓加倍：25V ＋ 25V ＝ 50V！</text>
+              <text x="426" y="182" fill="#475569" font-size="9.5" text-anchor="middle">(高壓變頻器直流母線常用兩顆大電容串聯拉高耐壓!)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Golden Mnemonic Footer -->
+        <div style="background:#1e293b; color:#fff; border-radius:10px; padding:9px 16px; font-size:12.5px; text-align:center;">
+          🏆 <strong style="color:#fde047;">一輩子不會忘記的總結口訣：</strong> 電阻是阻力（<strong>串聯越串越大 <code>R1+R2</code></strong>）；電容是水桶（<strong>並聯越並越大 <code>C1+C2</code></strong>）— 兩者串並聯公式剛好完全顛倒！
+        </div>
+      </div>
+    </div>
+    """
+})
+
 
 def render_all():
     for d in DIAGRAMS:
