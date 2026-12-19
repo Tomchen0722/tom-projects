@@ -644,7 +644,7 @@ DIAGRAMS.append({
               </div>
             </div>
 
-            <!-- Box 3: Pulse Square Wave -->
+              <!-- Box 3: Pulse Square Wave -->
             <div style="background:#1e293b; border:2px solid #38bdf8; border-radius:8px; padding:12px;">
               <div style="font-size:13px; font-weight:800; color:#7dd3fc; margin-bottom:6px;">③ 正常方波 vs 變頻器干擾毛刺</div>
               <div style="background:#020617; height:86px; border-radius:6px; position:relative; border:1px solid #0284c7; overflow:hidden;">
@@ -660,6 +660,150 @@ DIAGRAMS.append({
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 9: 初學者圖解 - 電容安全放電 SOP + 什麼是導通 & 蜂鳴檔 4 種狀態判讀
+DIAGRAMS.append({
+    "name": "fig9-beginner-discharge-continuity",
+    "width": 1280,
+    "height": 740,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 9｜初學者入門必看：電容怎麼安全放電？什麼叫「導通」＆ 蜂鳴檔 4 狀態判讀</h1>
+          <p>一步一步教你放掉電容裡會炸表的高壓殘電，並聽懂三用電表「嗶聲 vs 沒叫卻有數字 vs OL」代表什麼意思</p>
+        </div>
+        <span class="banner-tag">FIG. 09 初學者安全基礎</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <!-- Left: Capacitor Discharge -->
+        <div style="border:2px solid #dc2626; border-radius:12px; padding:16px; background:#fef2f2;">
+          <h3 style="font-size:16px; color:#991b1b; margin-bottom:10px;">⚡ 一、電容如何安全放電（Discharge）四步驟</h3>
+          <div style="display:flex; flex-direction:column; gap:9px; font-size:12.5px; line-height:1.55;">
+            <div style="background:#fff; border-radius:8px; padding:9px 12px; border-left:4px solid #dc2626;">
+              <strong>Step 1｜斷電與拆線（手別同時摸兩腳！）</strong><br>
+              關掉總電源、拔掉插頭，拆下電容。⚠️ 雙手只握塑膠外殼，千萬不要兩隻手指同時碰到下面兩根金屬接腳！
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:9px 12px; border-left:4px solid #d97706;">
+              <strong>Step 2｜先用電表「直流電壓檔 (V⎓)」檢查還剩幾伏！</strong><br>
+              這步決定你用哪種放電法：如果剩下 <strong>＜ 50V</strong>（小電容）用方法 A；如果高達 <strong>50V ~ 400V+</strong>（電源/變頻器大電容）一定要用方法 B！
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:9px 12px; border-left:4px solid #2563eb;">
+              <strong>Step 3｜動手放電（分兩種尺寸安全放光）</strong><br>
+              • <strong>方法 A（小電容 ＜50V）</strong>：單手握緊<strong>塑膠絕緣把手的一字起子</strong>，讓起子頭同時橫跨碰觸兩支電容腳 <strong>2 秒</strong>，聽到微弱「啪」一聲放完。<br>
+              • <strong>方法 B（大電容 ≥50V，防爆火花！）</strong>：不可用起子直接短接會熔斷炸傷！要拿一顆<strong>「1kΩ~10kΩ / 10W 水泥大電阻」</strong>接上絕緣夾子跨接兩腳 <strong>10 秒</strong>，像開水龍頭一樣溫柔放完電！
+            </div>
+            <div style="background:#dcfce7; border-radius:8px; padding:8px 12px; border:1px solid #16a34a; color:#14532d; font-weight:700;">
+              <strong>Step 4｜再用 V⎓ 確認變「0.00V」才可轉到 ┤├ 電容檔量測！</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Continuity & 4 States -->
+        <div style="border:2px solid #7c3aed; border-radius:12px; padding:16px; background:#f5f3ff;">
+          <h3 style="font-size:16px; color:#5b21b6; margin-bottom:8px;">🔊 二、什麼是「導通」？蜂鳴檔 (•)))) 四大狀態判讀</h3>
+          <div style="background:#fff; border-radius:8px; padding:8px 12px; border:1px solid #ddd6fe; font-size:12px; margin-bottom:10px; color:#334155;">
+            <strong>💡 白話定義：</strong>「導通 (Continuity)」就是「<strong>路完全通暢，電能從 A 點順暢流到 B 點</strong>」。測量前一定要先關掉機台總電源，並把紅黑棒碰一下聽「嗶！」測試電表正常。
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; line-height:1.5;">
+            <div style="background:#ecfdf5; border-left:5px solid #16a34a; border-radius:6px; padding:8px 10px;">
+              <strong>狀態 1｜長響「嗶——」＋ 螢幕 `0.0 ~ 2.0 Ω`</strong> ➔ <strong>完全導通 (通路)</strong><br>
+              代表電線沒斷、保險絲是好的！⚠️ 但如果你量「電源正負極之間」或「馬達線對鐵殼」竟然響了＝<strong>發生嚴重短路/漏電了！</strong>
+            </div>
+            <div style="background:#eff6ff; border-left:5px solid #2563eb; border-radius:6px; padding:8px 10px;">
+              <strong>狀態 2｜完全沒聲音 ＋ 螢幕顯示 `OL`</strong> ➔ <strong>完全沒通 (斷路 / Open Loop)</strong><br>
+              代表路斷掉了（例如電線斷了、保險絲燒斷）。相反地，正常量馬達線對鐵殼顯示 `OL` 才代表絕緣沒漏電！
+            </div>
+            <div style="background:#fffbeb; border-left:5px solid #d97706; border-radius:6px; padding:8px 10px;">
+              <strong>狀態 3｜邊折線邊「嗶…斷…嗶」＋ 數字跳動</strong> ➔ <strong>快斷了／接觸不良！</strong><br>
+              拖鏈裡的電線外皮看似完整，裡面銅絲其實斷剩兩三根，動一下就斷訊，最常在現場這樣抓出來！
+            </div>
+            <div style="background:#fef2f2; border-left:5px solid #dc2626; border-radius:6px; padding:8px 10px;">
+              <strong>狀態 4｜沒叫聲，但螢幕有數字如 `45 Ω`</strong> ➔ <strong>有通但阻礙較大（新手最常誤會！）</strong><br>
+              電表通常規定 <strong>＜ 30~50 Ω 才會叫</strong>！量馬達線圈時有數字但沒聲音代表線圈有通沒斷，想看更準請切到 Ω 檔。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 10: 初學者深入圖解 - 示波器「DC / AC / GND 三種耦合」台北 101 頂樓天線比喻
+DIAGRAMS.append({
+    "name": "fig10-oscilloscope-coupling-detail",
+    "width": 1280,
+    "height": 740,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 10｜初學者秒懂示波器「耦合 (Coupling)」是什麼？101 大樓比喻一秒搞懂</h1>
+          <p>深入講解 DC 耦合、AC 耦合、GND 耦合 到底按下去會發生什麼事？以及觸發線 (Trigger) 與接線 5 步驟</p>
+        </div>
+        <span class="banner-tag">FIG. 10 示波器耦合詳解</span>
+      </div>
+      <div class="body-pad">
+        <!-- Definition Bar -->
+        <div style="background:#f0f9ff; border:2px solid #0284c7; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:#0c4a6e;">
+          <strong>🤔 什麼叫做「耦合 (Coupling)」？</strong> 白話文就是「<strong>你要讓哪一種電跑進示波器螢幕裡給你看？</strong>」示波器每個頻道 (CH1/CH2) 入口處都有一個三選一的開關：<strong>DC、AC、GND</strong>。想像你要拍「台北 101 大樓頂樓一根正在搖晃的 0.5 公尺小天線」：
+        </div>
+
+        <!-- 3 Columns: DC, AC, GND -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom:16px;">
+          <!-- DC -->
+          <div style="border:2px solid #2563eb; border-radius:12px; padding:14px; background:#eff6ff;">
+            <div style="background:#1d4ed8; color:#fff; padding:6px 10px; border-radius:6px; font-weight:800; font-size:14px; text-align:center; margin-bottom:10px;">
+              ① DC 耦合（全部都看｜直流＋交流）
+            </div>
+            <div style="font-size:12.5px; color:#1e293b; line-height:1.6;">
+              <strong>📸 大樓比喻：</strong>站在地面把整棟 101（24V 大樓高度）跟頂樓天線一起拍進照片裡。<br>
+              <strong>✅ 何時使用：</strong><br>
+              • 要看 <strong>24V 電源</strong> 到底有沒有掉到 18V。<br>
+              • 要看馬達 <strong>0V~5V 脈波方塊 (Pulse)</strong>。<br>
+              <strong>⚠️ 缺點：</strong>因為 24V 大樓太高了，頂樓那 0.5V 的小波浪會被縮成一條綠線，完全看不清楚它晃多大！
+            </div>
+          </div>
+
+          <!-- AC -->
+          <div style="border:2px solid #dc2626; border-radius:12px; padding:14px; background:#fef2f2;">
+            <div style="background:#b91c1c; color:#fff; padding:6px 10px; border-radius:6px; font-weight:800; font-size:14px; text-align:center; margin-bottom:10px;">
+              ② AC 耦合（只看波浪｜擋掉直流！）
+            </div>
+            <div style="font-size:12.5px; color:#1e293b; line-height:1.6;">
+              <strong>📸 大樓比喻：</strong>示波器入口放一顆小電容當閘門，<strong>把 24V 靜止不動的樓層全部砍掉歸零</strong>！就像你直接坐電梯上頂樓，拿放大鏡單獨拍那根天線晃得多厲害！<br>
+              <strong>✅ 何時使用：</strong><br>
+              • <strong>專抓 COSEL 老化電源的「Ripple 高頻大波浪」</strong>！把格數開到 100mV/格，原本看不見的 0.6V 雜訊立刻佔滿整個螢幕！
+            </div>
+          </div>
+
+          <!-- GND -->
+          <div style="border:2px solid #475569; border-radius:12px; padding:14px; background:#f8fafc;">
+            <div style="background:#334155; color:#fff; padding:6px 10px; border-radius:6px; font-weight:800; font-size:14px; text-align:center; margin-bottom:10px;">
+              ③ GND 耦合（歸零確認起跑線）
+            </div>
+            <div style="font-size:12.5px; color:#1e293b; line-height:1.6;">
+              <strong>📸 大樓比喻：</strong>先把相機鏡頭蓋蓋上不拍外面，確認照片上的「地面海平面 (0V)」畫在哪一條橫線上。<br>
+              <strong>✅ 何時使用：</strong><br>
+              • 按下 GND 時，示波器會暫時不聽探棒的電，直接把畫面線接回內部 0V。讓你方便上下旋轉 <code>Position</code> 旋鈕，把 0V 起跑線對準螢幕最底下或正中間！<br>
+              • 對準後再切回 DC 或 AC 就能開始精準量測。
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: 5-step beginner workflow -->
+        <div style="background:#0f172a; color:#f8fafc; border-radius:12px; padding:14px 18px; font-size:12.5px; line-height:1.65;">
+          <strong style="color:#38bdf8;">🎯 初學者實戰 5 步驟（照著按絕對不會錯）：</strong><br>
+          <strong>1. 檢查雙邊倍率：</strong>探棒撥片切 <code>10X</code> ➔ 進螢幕 CH1 選單也設定探棒為 <code>10X</code>（最常忘！）。<br>
+          <strong>2. 接上待測電路：</strong>黑色鱷魚夾夾穩機台負極 (<code>0V / GND</code>)，再用鉤子鉤訊號正極（⚠️ 千萬不可夾在 220V 火線上會跳電燒探棒！）。<br>
+          <strong>3. 按 AUTO 鍵：</strong>不知道怎麼調轉鈕時，直接按示波器右上角 <code>AUTO</code>，電腦會幫你抓好大小和時間讓波形出現。<br>
+          <strong>4. 鎖定畫面不亂跑：</strong>若波形一直左右飛，微調 <code>Trigger Level (觸發)</code> 箭頭指到波浪中間高度，畫面就會瞬間定格。<br>
+          <strong>5. 看懂數值：</strong>想量 24V 有沒有降壓選 <strong>DC 耦合</strong>看 <code>Mean/Avg</code>；想抓電源老化波浪選 <strong>AC 耦合</strong>看 <code>Vpp (峰對峰值，應 ＜ 150mV)</code>！
         </div>
       </div>
     </div>
