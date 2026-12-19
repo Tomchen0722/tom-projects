@@ -489,6 +489,183 @@ DIAGRAMS.append({
     """
 })
 
+# Fig 7: 三用電表五大檔位、插孔與安全接法圖解
+DIAGRAMS.append({
+    "name": "fig7-multimeter-guide",
+    "width": 1280,
+    "height": 720,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 7｜三用電表 (Digital Multimeter) 五大常用檔位 × 紅黑棒插孔實戰</h1>
+          <p>高中生 3 分鐘學會現場抓故障：什麼情況「絕不能通電量」、紅棒插錯孔會發生什麼事、以及五大符號怎麼用</p>
+        </div>
+        <span class="banner-tag">FIG. 07 三用電表教學</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 390px 1fr; gap: 20px;">
+        <!-- Left: Visual Multimeter Panel Mockup -->
+        <div style="background:#1e293b; border-radius:16px; padding:18px; color:#fff; border:3px solid #eab308; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:13px; color:#fde047; font-weight:800; text-align:center; margin-bottom:8px;">數位三用電表正面結構圖解</div>
+            <!-- LCD -->
+            <div style="background:#cbd5e1; color:#0f172a; border-radius:8px; padding:10px 14px; font-family:Consolas, monospace; text-align:right; border:3px solid #334155; margin-bottom:14px;">
+              <div style="font-size:11px; text-align:left; font-weight:700;">AUTO  DC  V</div>
+              <div style="font-size:28px; font-weight:800; letter-spacing:1px;">24.02 V</div>
+            </div>
+            <!-- Dial Diagram -->
+            <div style="background:#334155; border-radius:12px; padding:12px; margin-bottom:14px;">
+              <div style="font-size:12px; font-weight:800; color:#38bdf8; margin-bottom:8px; text-align:center;">中間大轉盤五大核心符號</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px;">
+                <div style="background:#0f172a; padding:6px 8px; border-radius:6px; border-left:3px solid #38bdf8;"><strong>V⎓</strong> 直流電壓 (DC)</div>
+                <div style="background:#0f172a; padding:6px 8px; border-radius:6px; border-left:3px solid #f59e0b;"><strong>V∿</strong> 交流電壓 (AC)</div>
+                <div style="background:#0f172a; padding:6px 8px; border-radius:6px; border-left:3px solid #10b981;"><strong>Ω</strong> 電阻檔 (斷電!)</div>
+                <div style="background:#0f172a; padding:6px 8px; border-radius:6px; border-left:3px solid #a855f7;"><strong>•)))</strong> 導通嗶嗶 (斷電!)</div>
+                <div style="grid-column:span 2; background:#0f172a; padding:6px 8px; border-radius:6px; border-left:3px solid #ec4899; text-align:center;"><strong>┤├ (F / μF)</strong> 電容檔 (必須先放電!)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Probe Jacks -->
+          <div style="background:#0f172a; border-radius:10px; padding:12px;">
+            <div style="font-size:12px; font-weight:800; color:#fca5a5; margin-bottom:8px; text-align:center;">下方插孔規則（99% 時間插右邊這兩個！）</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center; font-size:11px;">
+              <div style="background:#450a0a; border:1px solid #ef4444; border-radius:8px; padding:8px 4px;">
+                <div style="width:18px; height:18px; border-radius:50%; background:#ef4444; margin:0 auto 4px; border:2px solid #fff;"></div>
+                <strong>10A / mA 孔</strong><br><span style="color:#fca5a5;">量電流才插!<br>平常禁止插這</span>
+              </div>
+              <div style="background:#1e293b; border:2px solid #38bdf8; border-radius:8px; padding:8px 4px;">
+                <div style="width:18px; height:18px; border-radius:50%; background:#0f172a; margin:0 auto 4px; border:2px solid #94a3b8;"></div>
+                <strong>COM 孔</strong><br><span style="color:#7dd3fc;">黑棒永遠插這<br>當作 0V 基準</span>
+              </div>
+              <div style="background:#450a0a; border:2px solid #22c55e; border-radius:8px; padding:8px 4px;">
+                <div style="width:18px; height:18px; border-radius:50%; background:#dc2626; margin:0 auto 4px; border:2px solid #fff;"></div>
+                <strong>V Ω ┤├ 孔</strong><br><span style="color:#86efac;">紅棒日常插這<br>量電壓/電阻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 5 Modes Explained -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#eff6ff; border-left:5px solid #2563eb; border-radius:8px; padding:10px 14px; font-size:12.5px;">
+            <strong>1. V⎓ 直流電壓 (DC Voltage) — 【可通電並聯量】</strong><br>
+            • <strong>用途：</strong>量 COSEL 24V 電源、東方馬達煞車線 (須 ≥ 21.6V)、電池 (≥ 3.3V)。紅碰正(+)、黑碰負(-)，出現負號只代表紅黑反了不用慌！
+          </div>
+          <div style="background:#fffbeb; border-left:5px solid #d97706; border-radius:8px; padding:10px 14px; font-size:12.5px;">
+            <strong>2. V∿ 交流電壓 (AC Voltage) — 【可通電並聯量｜防觸電！】</strong><br>
+            • <strong>用途：</strong>量牆壁插座 (110V)、ABB 變頻器輸入三相電 (R/S/T 兩兩之間應為 220V 或 380V)。兩根棒不分正負。
+          </div>
+          <div style="background:#ecfdf5; border-left:5px solid #10b981; border-radius:8px; padding:10px 14px; font-size:12.5px;">
+            <strong>3. Ω 電阻檔 (Resistance) — 【⚠️ 一定要先關電源並拆掉待測物！】</strong><br>
+            • <strong>用途：</strong>量 ABB 外接煞車電阻有無燒斷 (OL 代表斷路無窮大)、量馬達三組線圈阻值是否相等。帶電硬量電阻會直接燒掉電表！
+          </div>
+          <div style="background:#f5f3ff; border-left:5px solid #7c3aed; border-radius:8px; padding:10px 14px; font-size:12.5px;">
+            <strong>4. •))) 導通蜂鳴檔 (Continuity) — 【⚠️ 一定要先斷電！】</strong><br>
+            • <strong>用途：</strong>起手式先把紅黑棒碰在一起確認有「嗶！」聲。用來抓「外皮沒破但裡面斷掉的細電線」、查保險絲斷沒斷、查電線有沒有碰鐵殼短路。
+          </div>
+          <div style="background:#fef2f2; border-left:5px solid #dc2626; border-radius:8px; padding:10px 14px; font-size:12.5px;">
+            <strong>5. ┤├ 電容檔 (Capacitance) — 【⚠️ 必先斷電並拿絕緣起子短接兩腳「放電」！】</strong><br>
+            • <strong>用途：</strong>量東方單相馬達「進相助跑電容」容值有無掉到規格 85% 以下；沒放電直接量會讓電容裡面殘電瞬間炸壞電表！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 8: 示波器使用步驟與 AC/DC 耦合抓紋波圖解
+DIAGRAMS.append({
+    "name": "fig8-oscilloscope-guide",
+    "width": 1280,
+    "height": 720,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 8｜示波器 (Oscilloscope) 新手秒懂攻略：探棒 1X/10X 與 AC 耦合抓紋波</h1>
+          <p>為什麼三用電表是盲人摸象，示波器卻能把肉眼看不見的「高頻水面波浪 (Ripple)」和「馬達干擾毛刺」拍成照片？</p>
+        </div>
+        <span class="banner-tag">FIG. 08 示波器教學</span>
+      </div>
+      <div class="body-pad">
+        <!-- Top Row: Probe + 3 Core Knobs -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom:14px;">
+          <div style="border:2px solid #0284c7; border-radius:12px; padding:14px; background:#f0f9ff;">
+            <h3 style="font-size:15px; color:#0369a1; margin-bottom:8px;">🔌 第一步：探棒 (Probe) 怎麼接才不會量錯 10 倍？</h3>
+            <div style="font-size:12.5px; color:#1e293b; line-height:1.6;">
+              1. <strong>鱷魚夾接負極 (0V / GND)</strong>、<strong>前面彈簧鉤子鉤訊號正極</strong>。<br>
+              2. ⚠️ <strong>新手 90% 必犯錯誤 —「1X / 10X 撥片」沒對齊！</strong><br>
+              探棒握把上有個小撥片寫著 <code>1X</code> / <code>10X</code>。通常建議切到 <strong>10X</strong>（比較保護示波器能耐高壓），但<strong>示波器螢幕頻道設定也必須同步改為 10X</strong>，否則螢幕上的 24V 會被縮小看成 2.4V！
+            </div>
+          </div>
+
+          <div style="border:2px solid #0d9488; border-radius:12px; padding:14px; background:#f0fdfa;">
+            <h3 style="font-size:15px; color:#0f766e; margin-bottom:8px;">🎛️ 第二步：三大旋鈕（把示波器想成相機放大鏡）</h3>
+            <div style="font-size:12.5px; color:#1e293b; line-height:1.6;">
+              1. <strong>垂直格數 (Volts/div)</strong>：調「上下高低倍率」，像把電壓高度拉大或縮小。<br>
+              2. <strong>水平時間 (Time/div)</strong>：調「左右時間快慢」，把每秒跑幾萬次的波拉寬來看。<br>
+              3. <strong>觸發線 (Trigger Level)</strong>：相機對焦鎖定！要把箭頭轉到波浪穿過的中間高度，畫面波形才會定住不動；不會調時先按右上角 <strong>AUTO (自動對焦)</strong>！
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: DC vs AC Coupling Waveform Comparison -->
+        <div style="background:#0f172a; border-radius:12px; padding:16px; color:#fff;">
+          <div style="font-size:15px; font-weight:800; color:#38bdf8; margin-bottom:10px;">
+            🔍 第三步（必殺絕技！）：切換「DC 耦合」vs「AC 耦合」抓出老化電源裡的大波浪！
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+            <!-- Box 1: DC Coupling -->
+            <div style="background:#1e293b; border:1px solid #475569; border-radius:8px; padding:12px;">
+              <div style="font-size:13px; font-weight:800; color:#94a3b8; margin-bottom:6px;">① 用 DC 耦合模式看 24V 電源</div>
+              <div style="background:#020617; height:86px; border-radius:6px; position:relative; border:1px solid #334155; padding:8px;">
+                <div style="position:absolute; left:8px; right:8px; bottom:14px; border-top:1px dashed #475569; font-size:10px; color:#64748b;">0V 基準線</div>
+                <div style="position:absolute; left:8px; right:8px; top:20px; height:4px; background:#22c55e; border-radius:2px;"></div>
+                <div style="position:absolute; right:10px; top:6px; font-size:11px; color:#22c55e; font-weight:700;">看起來是一條平平的 24V 直線</div>
+              </div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:6px;">
+                因為 24V 太高，每一格設 10V，頂端 0.5V 的震動根本小到看不見！（三用電表也是被這樣騙過去）
+              </div>
+            </div>
+
+            <!-- Box 2: AC Coupling -->
+            <div style="background:#1e293b; border:2px solid #ef4444; border-radius:8px; padding:12px;">
+              <div style="font-size:13px; font-weight:800; color:#fca5a5; margin-bottom:6px;">② 切 AC 耦合 + 放大看頂端水面波浪！</div>
+              <div style="background:#020617; height:86px; border-radius:6px; position:relative; border:1px solid #ef4444; overflow:hidden;">
+                <svg viewBox="0 0 300 86" width="100%" height="100%">
+                  <line x1="0" y1="43" x2="300" y2="43" stroke="#334155" stroke-dasharray="4"/>
+                  <polyline points="0,43 15,12 30,74 45,10 60,76 75,14 90,72 105,12 120,75 135,11 150,74 165,13 180,73 195,12 210,75 225,11 240,74 255,14 270,73 285,12 300,72" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                </svg>
+                <div style="position:absolute; right:8px; top:4px; font-size:11px; color:#fca5a5; font-weight:800; background:rgba(0,0,0,0.6); padding:1px 6px;">抓到了! 600 mVp-p 大紋波</div>
+              </div>
+              <div style="font-size:11.5px; color:#fecaca; margin-top:6px;">
+                AC 耦合幫你把 24V 高度剪掉歸零，再轉 Volts/div 到 100mV/格，立刻揪出老化電容的狂跳鋸齒波！
+              </div>
+            </div>
+
+            <!-- Box 3: Pulse Square Wave -->
+            <div style="background:#1e293b; border:2px solid #38bdf8; border-radius:8px; padding:12px;">
+              <div style="font-size:13px; font-weight:800; color:#7dd3fc; margin-bottom:6px;">③ 正常方波 vs 變頻器干擾毛刺</div>
+              <div style="background:#020617; height:86px; border-radius:6px; position:relative; border:1px solid #0284c7; overflow:hidden;">
+                <svg viewBox="0 0 300 86" width="100%" height="100%">
+                  <polyline points="10,65 10,20 70,20 70,65 130,65 130,20 190,20 190,65 250,65 250,20 290,20" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <polyline points="20,20 23,5 26,35 29,12 32,20" fill="none" stroke="#facc15" stroke-width="2"/>
+                  <polyline points="155,20 158,3 161,38 164,10 167,20" fill="none" stroke="#facc15" stroke-width="2"/>
+                </svg>
+                <div style="position:absolute; right:8px; bottom:4px; font-size:10.5px; color:#fde047; font-weight:700; background:rgba(0,0,0,0.6); padding:1px 6px;">黃色尖刺＝高壓電干擾!</div>
+              </div>
+              <div style="font-size:11.5px; color:#bae6fd; margin-top:6px;">
+                馬達脈波本來該是乾淨整齊的「藍色方塊波」，上面長滿黃色細針＝旁邊電線有電磁干擾，立刻分槽！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
 
 def render_all():
     for d in DIAGRAMS:

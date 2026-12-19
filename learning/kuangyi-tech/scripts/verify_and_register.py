@@ -25,7 +25,9 @@ req = [
     "assets/images/fig3-nanostage-airbearing.png",
     "assets/images/fig4-vibration-isolation.png",
     "assets/images/fig5-power-vfd-diagnostics.png",
-    "assets/images/fig6-sonic-flow-troubleshooting.png"
+    "assets/images/fig6-sonic-flow-troubleshooting.png",
+    "assets/images/fig7-multimeter-guide.png",
+    "assets/images/fig8-oscilloscope-guide.png"
 ]
 
 for r in req:
@@ -42,7 +44,9 @@ res = subprocess.run([
 dom = res.stdout
 assert "Oriental Motor（東方馬達）" in dom or "Oriental Motor" in dom, "側邊欄未渲染東方馬達"
 assert "COSEL" in dom, "側邊欄未渲染 COSEL"
-assert "第 30 題" in dom, "30 題測驗未完整渲染"
+assert "第 35 題" in dom, "35 題測驗未完整渲染"
+assert "Multimeter" in dom and "DC Voltage" in dom, "三用電表分頁未渲染"
+assert "Oscilloscope" in dom, "示波器分頁未渲染"
 assert "最容易壞掉的地方" in dom, "易損壞解析內容應正常顯示"
 assert "微米" in dom, "螺桿解析度計算機未正常計算"
 assert "小時" in dom, "電容壽命計算機未正常計算"
@@ -69,7 +73,7 @@ entry = {
     "port": 7038,
     "python": "auto",
     "needs": [],
-    "desc": "以高中物理＋生活比喻讓新手一看就懂！全面拆解廣億科技三大領域（馬達滑台／除振防震／檢測與電源變頻）暨 9 大代理品牌（東方馬達、NSK、TOYO NANO、駿河精機、THK PRECISION、倉敷化工、SONIC、ABB、COSEL）之原理與「電子×機構最容易壞掉的地方」，附 6 張白話工程圖解、10 大看症狀抓兇手模擬器、高溫壽命/步距計算機、全自動英文術語/品牌語音發音與 30 題白話測驗。",
+    "desc": "以高中物理＋生活比喻讓新手一看就懂！全面拆解廣億科技三大領域（馬達滑台／除振防震／檢測與電源變頻）暨 9 大代理品牌（東方馬達、NSK、TOYO NANO、駿河精機、THK PRECISION、倉敷化工、SONIC、ABB、COSEL）之原理與「電子×機構最容易壞掉的地方」，並新增「三用電表五大檔位 ＆ 示波器使用圖解實戰」教學，附 8 張白話工程圖解、現場模擬器、計算機、全頁自動英文發音與 35 題白話測驗。",
     "tags": [
         "廣億科技",
         "東方馬達",
@@ -81,7 +85,8 @@ entry = {
         "SONIC",
         "ABB變頻器",
         "COSEL電源",
-        "FMEA失效分析",
+        "三用電表",
+        "示波器",
         "電子機構排查",
         "英文語音發音"
     ],
