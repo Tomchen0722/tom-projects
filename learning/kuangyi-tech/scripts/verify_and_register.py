@@ -29,7 +29,9 @@ req = [
     "assets/images/fig7-multimeter-guide.png",
     "assets/images/fig8-oscilloscope-guide.png",
     "assets/images/fig9-beginner-discharge-continuity.png",
-    "assets/images/fig10-oscilloscope-coupling-detail.png"
+    "assets/images/fig10-oscilloscope-coupling-detail.png",
+    "assets/images/fig11-multimeter-anatomy-full.png",
+    "assets/images/fig12-oscilloscope-anatomy-full.png"
 ]
 
 for r in req:
@@ -46,9 +48,10 @@ res = subprocess.run([
 dom = res.stdout
 assert "Oriental Motor（東方馬達）" in dom or "Oriental Motor" in dom, "側邊欄未渲染東方馬達"
 assert "COSEL" in dom, "側邊欄未渲染 COSEL"
-assert "第 38 題" in dom, "38 題測驗未完整渲染"
+assert "第 40 題" in dom, "40 題測驗未完整渲染"
 assert "Multimeter" in dom and "DC Voltage" in dom, "三用電表分頁未渲染"
 assert "Oscilloscope" in dom and "Alternating Coupling" in dom, "示波器耦合說明未渲染"
+assert "Probe Comp" in dom and "SINGLE" in dom, "示波器外觀按鈕說明未渲染"
 assert "最容易壞掉的地方" in dom, "易損壞解析內容應正常顯示"
 assert "微米" in dom, "螺桿解析度計算機未正常計算"
 assert "小時" in dom, "電容壽命計算機未正常計算"
@@ -75,7 +78,7 @@ entry = {
     "port": 7038,
     "python": "auto",
     "needs": [],
-    "desc": "以高中物理＋生活比喻讓初學者一看就懂！全面拆解廣億科技三大領域（馬達滑台／除振防震／檢測與電源變頻）暨 9 大代理品牌之原理與「電子×機構最容易壞掉的地方」，並收錄完整「三用電表電容安全放電、蜂鳴檔 4 狀態導通判讀 ＆ 示波器三種耦合 (DC/AC/GND) 初學者詳解」，附 10 張白話工程圖解、現場模擬器、計算機、全頁自動英文發音與 38 題白話測驗。",
+    "desc": "以高中物理＋生活比喻讓初學者一看就懂！全面拆解廣億科技三大領域暨 9 大代理品牌之原理與「電子×機構最容易壞掉的地方」，並收錄零基礎「三用電表＆示波器外觀按鍵、全轉盤檔位、電容放電、蜂鳴導通判讀 ＆ 三種耦合 (DC/AC/GND) 詳解」，附 12 張高清白話圖解、現場模擬器、計算機、全頁自動英文發音與 40 題白話測驗。",
     "tags": [
         "廣億科技",
         "東方馬達",

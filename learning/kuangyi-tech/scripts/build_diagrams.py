@@ -810,6 +810,223 @@ DIAGRAMS.append({
     """
 })
 
+# Fig 11: 三用電表外觀、按鍵、螢幕符號與全轉盤檔位 360° 完全解剖
+DIAGRAMS.append({
+    "name": "fig11-multimeter-anatomy-full",
+    "width": 1280,
+    "height": 780,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 11｜零基礎看外觀：三用電表正面按鍵、螢幕符號、全檔位與探棒構造完全解析</h1>
+          <p>第一次拿到實機也不會傻眼！看懂 SELECT / HOLD / RANGE 按鍵、二極體與電流串聯孔，以及手動量程怎麼挑</p>
+        </div>
+        <span class="banner-tag">FIG. 11 電表外觀全解析</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 420px 1fr; gap: 20px;">
+        <!-- Left: Detailed Multimeter Physical Body -->
+        <div style="background:#1e293b; border:4px solid #f59e0b; border-radius:20px; padding:16px; color:#fff; display:flex; flex-direction:column; gap:10px;">
+          <!-- LCD -->
+          <div style="background:#cbd5e1; color:#0f172a; border-radius:8px; padding:8px 12px; border:3px solid #0f172a;">
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; color:#334155;">
+              <span>AUTO</span><span>HOLD</span><span>DC / AC</span><span>🔋電量格</span>
+            </div>
+            <div style="font-size:28px; font-family:Consolas, monospace; font-weight:800; text-align:right; line-height:1.1; margin:2px 0;">-24.05 <span style="font-size:16px;">V</span></div>
+            <div style="font-size:10px; color:#475569;">看到負號 (-)＝紅黑反了；看到 OL＝超過上限或斷路；🔋亮起＝快換電池否則會量不準！</div>
+          </div>
+
+          <!-- Top Buttons Row -->
+          <div style="background:#334155; border-radius:10px; padding:8px;">
+            <div style="font-size:11px; font-weight:800; color:#fde047; margin-bottom:6px; text-align:center;">螢幕下方 4 顆必認識的功能按鈕</div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; text-align:center; font-size:10.5px;">
+              <div style="background:#eab308; color:#0f172a; border-radius:6px; padding:5px 2px; font-weight:800;">SELECT<br><span style="font-weight:500;font-size:9.5px;">切換同格<br>隱藏功能</span></div>
+              <div style="background:#0284c7; color:#fff; border-radius:6px; padding:5px 2px; font-weight:800;">HOLD<br><span style="font-weight:500;font-size:9.5px;">凍結畫面<br>方便抄寫</span></div>
+              <div style="background:#475569; color:#fff; border-radius:6px; padding:5px 2px; font-weight:800;">RANGE<br><span style="font-weight:500;font-size:9.5px;">手動切換<br>小數點位</span></div>
+              <div style="background:#475569; color:#fff; border-radius:6px; padding:5px 2px; font-weight:800;">REL / Δ<br><span style="font-weight:500;font-size:9.5px;">扣掉表線<br>誤差歸零</span></div>
+            </div>
+          </div>
+
+          <!-- Full Rotary Dial -->
+          <div style="background:#0f172a; border-radius:12px; padding:10px; border:2px solid #475569;">
+            <div style="font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:6px; text-align:center;">中間大轉盤全符號一覽 (從 OFF 順時針看)</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; font-size:11px;">
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#94a3b8;">OFF</strong>：不用時務必轉回這省電</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#f59e0b;">V∿</strong>：交流電 (牆壁插座/變頻進線)</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#38bdf8;">V⎓</strong>：直流電 (24V電源/電池)</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#10b981;">mV</strong>：毫伏 (微弱感測訊號)</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#4ade80;">Ω</strong>：電阻 (必先關電拆線!)</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#c084fc;">•))) / ▸|</strong>：蜂鳴導通 &amp; 二極體檔</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#f472b6;">┤├</strong>：電容檔 (必先放電再量!)</div>
+              <div style="background:#1e293b; padding:5px 7px; border-radius:5px;"><strong style="color:#f87171;">A / mA</strong>：電流檔 (串聯才用!慎用)</div>
+            </div>
+          </div>
+
+          <!-- 4 Probe Jacks + Probe Tip anatomy -->
+          <div style="background:#334155; border-radius:10px; padding:10px;">
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; text-align:center; font-size:10px;">
+              <div style="background:#450a0a; border:1px solid #ef4444; border-radius:6px; padding:5px 2px;"><strong>10A</strong><br>大電流孔</div>
+              <div style="background:#450a0a; border:1px solid #f97316; border-radius:6px; padding:5px 2px;"><strong>mA/μA</strong><br>小電流孔</div>
+              <div style="background:#0f172a; border:2px solid #38bdf8; border-radius:6px; padding:5px 2px;"><strong>COM</strong><br>黑棒必插</div>
+              <div style="background:#14532d; border:2px solid #22c55e; border-radius:6px; padding:5px 2px;"><strong>V Ω ┤├</strong><br>紅棒日常</div>
+            </div>
+            <div style="margin-top:8px; font-size:10.5px; color:#e2e8f0; background:#0f172a; padding:6px 8px; border-radius:6px;">
+              ✏️ <strong>探棒結構：</strong>握把前端那圈凸起的「護指安全環」是防滑線！手指絕不能越過那圈碰到前方金屬針。
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Detailed Beginner Explanations -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:5px solid #eab308; border-radius:8px; padding:10px 14px; font-size:12.5px; line-height:1.55;">
+            <strong>1. 最常見困惑：為什麼同一個轉盤格子上印了 3 個符號（如 Ω / •))) / ▸| ）？</strong><br>
+            電表為了省空間把功能疊在一起！轉過去預設通常是 <code>Ω</code>，按下黃/藍色的 <strong>SELECT（或 MODE）按鈕</strong> 才會切換成 <strong>•))) 蜂鳴導通</strong> 或 <strong>▸| 二極體檔</strong>（螢幕左上角符號會跟著變！）。
+          </div>
+
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-left:5px solid #2563eb; border-radius:8px; padding:10px 14px; font-size:12.5px; line-height:1.55;">
+            <strong>2. 如果你的電表沒有「AUTO」寫著 <code>20V / 200V / 600V</code>（手動量程怎麼選）？</strong><br>
+            <strong>鐵則：「永遠選比你要量的電還大一階的數字！」</strong> 例如要量 24V 電源，轉盤選 20V 會顯示 <code>OL</code>（爆表看不見），必須轉到 <strong>200V</strong>；如果不確定這條線幾伏，一律先從最大 <strong>600V</strong> 量起再往下調精準！
+          </div>
+
+          <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-left:5px solid #7c3aed; border-radius:8px; padding:10px 14px; font-size:12.5px; line-height:1.55;">
+            <strong>3. ▸| 二極體檔（Diode Mode）怎麼用？跟測「續流二極體」有何關係？</strong><br>
+            二極體就像單向止逆閥，只允許電從正極流向負極（有白線/銀環那頭是負極）。用 <code>▸|</code> 檔量：<strong>順向（紅正黑負）應顯示 <code>0.4V ~ 0.7V</code>；反過來量應顯示 <code>OL</code> 不通</strong>。若正反兩邊都顯示 <code>0.00V</code> 嗶叫，代表這顆保護二極體已經燒穿短路了！
+          </div>
+
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:5px solid #dc2626; border-radius:8px; padding:10px 14px; font-size:12.5px; line-height:1.55;">
+            <strong>4. 電流檔 (<code>A</code> / <code>mA</code>) 是「並聯」還是「串聯」？為什麼初學者最容易在這裡炸保險絲？</strong><br>
+            • <strong>量電壓是「並聯」</strong>（電表兩棒直接跨接在正負極上量水位差）。<br>
+            • <strong>量電流是「串聯」</strong>（必須把電線切開/拆下一頭，讓電流『穿過紅棒 ➔ 經過電表內部 ➔ 從黑棒流出來』像裝水表一樣！）。<br>
+            ⚠️ <strong>初學者推薦替代法：</strong>現場不想拆線又怕炸電表，量幾安培以上大電流請直接買一支<strong>「勾表 (Clamp Meter)」</strong>從電線外皮套過去一夾就量出來，安全零風險！
+          </div>
+
+          <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-left:5px solid #16a34a; border-radius:8px; padding:10px 14px; font-size:12.5px; line-height:1.55;">
+            <strong>5. <code>HOLD</code> 與 <code>REL (歸零)</code> 超實用現場技巧：</strong><br>
+            雙手各拿一根針在窄電箱裡蹲著看，頭轉不過去看螢幕時，大拇指按一下 <strong>HOLD</strong> 把數字鎖住，站起來慢慢抄寫！量 0.幾歐姆超小電阻前，先兩棒相碰看線本身阻值 (約 0.2Ω)，按一下 <strong>REL</strong> 歸零扣重就會超精準。
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 12: 數位示波器實體正面外觀全分區與探棒構造解剖圖解
+DIAGRAMS.append({
+    "name": "fig12-oscilloscope-anatomy-full",
+    "width": 1280,
+    "height": 780,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 12｜零基礎看外觀：示波器正面四大區域、每顆旋鈕功用與探棒全構造</h1>
+          <p>面對一台滿滿按鈕旋鈕的數位示波器不再害怕！拆解螢幕格線、AUTO / RUN-STOP / SINGLE、三大旋鈕群與右下角校準耳環</p>
+        </div>
+        <span class="banner-tag">FIG. 12 示波器外觀全解析</span>
+      </div>
+      <div class="body-pad">
+        <!-- Simulated Oscilloscope Front Panel -->
+        <div style="background:#e2e8f0; border:3px solid #475569; border-radius:16px; padding:16px; display:grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom:14px;">
+          <!-- Left: Screen Area -->
+          <div style="background:#0f172a; border-radius:10px; padding:12px; color:#fff; border:3px solid #334155; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; margin-bottom:6px;">
+              <span style="color:#4ade80; font-weight:800;">● RUN / STOP</span>
+              <span>Trigger: Edge ↑ 12.0V</span>
+              <span style="color:#38bdf8;">CH1: 10X | AC / DC</span>
+            </div>
+            <!-- Grid SVG -->
+            <div style="background:#020617; border:1px solid #334155; height:220px; position:relative; border-radius:4px; overflow:hidden;">
+              <svg viewBox="0 0 500 220" width="100%" height="100%">
+                <!-- grid lines -->
+                <g stroke="#1e293b" stroke-width="1">
+                  <line x1="0" y1="55" x2="500" y2="55"/><line x1="0" y1="110" x2="500" y2="110"/><line x1="0" y1="165" x2="500" y2="165"/>
+                  <line x1="100" y1="0" x2="100" y2="220"/><line x1="200" y1="0" x2="200" y2="220"/><line x1="300" y1="0" x2="300" y2="220"/><line x1="400" y1="0" x2="400" y2="220"/>
+                </g>
+                <!-- sine wave -->
+                <path d="M 0 120 Q 50 56, 100 120 T 200 120 T 300 120 T 400 120 T 500 120" fill="none" stroke="#facc15" stroke-width="3"/>
+                <!-- Trigger marker -->
+                <line x1="0" y1="68" x2="500" y2="68" stroke="#f97316" stroke-dasharray="5" stroke-width="1.5"/>
+                <polygon points="0,62 14,68 0,74" fill="#f97316"/>
+                <rect x="16" y="52" width="114" height="17" rx="3" fill="#020617" fill-opacity="0.9"/>
+                <text x="20" y="64" fill="#fdba74" font-size="11" font-weight="bold">Trigger 觸發箭頭</text>
+                <text x="210" y="34" fill="#fef08a" font-size="11">高度 = 格數 × Volts/div</text>
+                <text x="210" y="204" fill="#93c5fd" font-size="11">時間寬度 = 格數 × Time/div</text>
+              </svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:6px; background:#1e293b; padding:5px 8px; border-radius:4px;">
+              <span style="color:#facc15; font-weight:800;">CH1: 5.00V/格</span>
+              <span style="color:#38bdf8; font-weight:800;">M: 500μs/格</span>
+              <span style="color:#86efac; font-weight:800;">Vpp: 18.2V | Freq: 1.00kHz</span>
+            </div>
+          </div>
+
+          <!-- Right: Knob Panel Area -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <!-- Top system keys -->
+            <div style="background:#cbd5e1; border-radius:8px; padding:8px; border:1px solid #94a3b8;">
+              <div style="font-size:11px; font-weight:800; color:#1e293b; margin-bottom:5px;">① 上方系統四大按鈕</div>
+              <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:4px; text-align:center; font-size:10px; font-weight:800;">
+                <div style="background:#16a34a; color:#fff; padding:6px 2px; border-radius:5px;">AUTO<br><span style="font-weight:400;">一鍵自動<br>抓波救星</span></div>
+                <div style="background:#dc2626; color:#fff; padding:6px 2px; border-radius:5px;">RUN/STOP<br><span style="font-weight:400;">暫停定格<br>看清畫面</span></div>
+                <div style="background:#d97706; color:#fff; padding:6px 2px; border-radius:5px;">SINGLE<br><span style="font-weight:400;">單次捕捉<br>開機突波</span></div>
+                <div style="background:#2563eb; color:#fff; padding:6px 2px; border-radius:5px;">MEASURE<br><span style="font-weight:400;">直接顯示<br>數字結果</span></div>
+              </div>
+            </div>
+
+            <!-- 3 Knob Groups -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px; font-size:10.5px;">
+              <div style="background:#fff; border:2px solid #eab308; border-radius:8px; padding:7px;">
+                <strong style="color:#b45309;">② 垂直 (上下)</strong><br>
+                • 大鈕 <code>Volts/div</code>：調上下一格幾伏<br>
+                • 小鈕 <code>Position</code>：上下移位置<br>
+                • <code>CH1</code> 鈕：選耦合 &amp; 10X
+              </div>
+              <div style="background:#fff; border:2px solid #0284c7; border-radius:8px; padding:7px;">
+                <strong style="color:#0369a1;">③ 水平 (左右)</strong><br>
+                • 大鈕 <code>Time/div</code>：調左右快慢拉寬看細節<br>
+                • 小鈕 <code>Position</code>：左右捲動時間前後
+              </div>
+              <div style="background:#fff; border:2px solid #f97316; border-radius:8px; padding:7px;">
+                <strong style="color:#c2410c;">④ 觸發 (鎖定)</strong><br>
+                • <code>Level</code>：上下移動鎖波箭頭<br>
+                • <code>Slope ↑↓</code>：選上升或下降瞬間定格
+              </div>
+            </div>
+
+            <!-- Bottom BNC & Probe Comp -->
+            <div style="background:#334155; color:#fff; border-radius:8px; padding:8px; font-size:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong style="color:#facc15;">⑤ CH1 / CH2 圓形金屬接頭 (BNC)：</strong>插入探棒順時針轉 90° 卡緊！
+              </div>
+              <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:6px; padding:5px 8px; white-space:nowrap;">
+                <strong style="color:#38bdf8;">右下角方波小鐵環 (Probe Comp)</strong><br>
+                <span style="font-size:10px; color:#cbd5e1;">送出標準 1kHz 測試波!<br>出發前先勾這裡測探棒沒壞</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: Probe Anatomy & Calibration -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="background:#f0f9ff; border:2px solid #0284c7; border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.55;">
+            <strong style="color:#0369a1;">📌 示波器探棒 (Probe) 外觀 4 部位全說明：</strong><br>
+            1. <strong>BNC 接頭</strong>：插進 CH1 轉半圈卡死；旁邊有時有個小孔拿來拿塑膠起子調方波平直（補償）。<br>
+            2. <strong>1X / 10X 切換開關</strong>：10X 可保護機器耐更高壓，記得螢幕內也要設成 10X！<br>
+            3. <strong>黑色鱷魚夾 (地線夾)</strong>：⚠️ 永遠只能夾 0V 負極或機殼接地點，<strong style="color:#dc2626;">禁止夾火線</strong>！<br>
+            4. <strong>伸縮彈簧鉤</strong>：大拇指往後壓就會伸出小鉤子，勾緊電路針腳不用手一直扶。
+          </div>
+
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.55;">
+            <strong style="color:#15803d;">💡 初學者最實用的兩顆神按鈕：<code>SINGLE</code> 與 <code>Probe Comp</code>！</strong><br>
+            • <strong>為什麼機器一開機瞬間跳電、平時量卻沒事？</strong> 按下 <strong>SINGLE (單次捕捉)</strong> 待機，這時送電機器只要閃過那 0.001 秒的瞬間高壓火花，示波器就會立刻拍照定格下來給你看！<br>
+            • <strong>出門現場懷疑示波器探棒斷線怎麼辦？</strong> 把鉤子直接勾上右下角 <strong>Probe Comp</strong> 測試耳環按 AUTO，能出現漂亮直角方波＝探棒與主機 100% 正常！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
 
 def render_all():
     for d in DIAGRAMS:
