@@ -40,11 +40,11 @@ res = subprocess.run([
 
 dom = res.stdout
 assert "Oriental Motor（東方馬達）" in dom, "側邊欄未渲染東方馬達"
-assert "COSEL（科索電源）" in dom, "側邊欄未渲染 COSEL"
+assert "COSEL（科索電源供應器）" in dom, "側邊欄未渲染 COSEL"
 assert "第 30 題" in dom, "30 題測驗未完整渲染"
-assert "A1. " not in dom and "FMEA" in dom, "FMEA 內容應正常顯示"
-assert "μm / pulse" in dom, "螺桿解析度計算機未正常計算"
-assert "hours" in dom or "小時" in dom, "電容壽命計算機未正常計算"
+assert "最容易壞掉的地方" in dom, "易損壞解析內容應正常顯示"
+assert "微米" in dom, "螺桿解析度計算機未正常計算"
+assert "小時" in dom, "電容壽命計算機未正常計算"
 print("  [OK] Chrome Headless DOM 渲染檢核通過（9 品牌 + 10 診斷 + 計算機 + 選型矩陣 + 30 題庫皆正常）")
 
 # Register in projects.json
@@ -56,8 +56,8 @@ existing_idx = next((i for i, a in enumerate(apps) if a.get("id") == "kuangyi-te
 
 entry = {
     "id": "kuangyi-tech",
-    "name": "廣億科技代理品牌：電子機構技術手冊與 FMEA 診斷百科",
-    "en": "Kuang Yi Tech Product Engineering & Failure Diagnostic Handbook",
+    "name": "廣億科技代理品牌：高中程度白話技術手冊與故障圖解",
+    "en": "Kuang Yi Tech Product Plain-Language Handbook & Troubleshooting Guide",
     "category": "learning",
     "sub": "dev",
     "path": "learning/kuangyi-tech",
@@ -66,7 +66,7 @@ entry = {
     "port": 7038,
     "python": "auto",
     "needs": [],
-    "desc": "以資深電子及機構工程師視角拆解廣億科技三大領域（作動定位／除振防震／檢測與電力控制）暨 9 大代理品牌（Oriental Motor、NSK、TOYO NANO、駿河精機、THK PRECISION、倉敷化工、SONIC、ABB、COSEL），詳述原理、安裝接地 SOP 與「電子×機構最容易壞掉的地方 (FMEA)」，內建 6 張高清工程圖解、10 大故障現場模擬器、電容熱壽命/螺桿解析度計算機與 30 題實戰測驗。",
+    "desc": "以高中物理＋生活比喻讓新手一看就懂！全面拆解廣億科技三大領域（馬達滑台／除振防震／檢測與電源變頻）暨 9 大代理品牌（東方馬達、NSK、TOYO NANO、駿河精機、THK PRECISION、倉敷化工、SONIC、ABB、COSEL）之原理與「電子×機構最容易壞掉的地方」，附 6 張白話工程圖解、10 大看症狀抓兇手模擬器、高溫壽命/步距計算機與 30 題白話測驗。",
     "tags": [
         "廣億科技",
         "東方馬達",
