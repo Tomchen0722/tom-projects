@@ -1027,6 +1027,903 @@ DIAGRAMS.append({
     """
 })
 
+# Fig 13: 電容、電阻、直流／交流電壓四大項目「探棒擺法與插孔接線」實戰全圖解
+DIAGRAMS.append({
+    "name": "fig13-probe-placement-voltage-res-cap",
+    "width": 1280,
+    "height": 830,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 13｜探棒到底怎麼擺？直流 / 交流電壓、電阻、電容四大項目接線圖解</h1>
+          <p>一張圖記牢「紅黑棒插哪兩孔？」、「電源開或關？」、「哪裡拆線？」以及「並聯跨接擺法怎麼擺！」</p>
+        </div>
+        <span class="banner-tag">FIG. 13 探棒擺法四大項目</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; padding:16px 22px;">
+        <!-- Panel 1: DC Voltage -->
+        <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#1d4ed8;">1. 直流電壓 (V⎓ DC)｜量電池、24V 電源</strong>
+            <span style="background:#2563eb; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">⚡ 通電並聯｜不用拆線</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">🔌 插孔：<strong>紅插 VΩ</strong> ／ <strong>黑插 COM</strong> ｜ 轉盤選 <strong>V⎓</strong>（大於目標一階）</div>
+          <svg viewBox="0 0 540 168" width="100%" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; display:block;">
+            <!-- DC Supply -->
+            <rect x="24" y="28" width="120" height="72" rx="8" fill="#1e293b"/>
+            <text x="84" y="54" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">24V 直流電源</text>
+            <text x="84" y="74" fill="#38bdf8" font-size="11" text-anchor="middle">(正上 + / 負下 -)</text>
+            <!-- Top + line and bottom - line to Load -->
+            <line x1="144" y1="45" x2="430" y2="45" stroke="#dc2626" stroke-width="3"/>
+            <line x1="144" y1="84" x2="430" y2="84" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="235" cy="45" r="5" fill="#dc2626"/>
+            <circle cx="315" cy="84" r="5" fill="#0f172a"/>
+            <!-- Load -->
+            <rect x="430" y="30" width="88" height="68" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+            <text x="474" y="60" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">負載/馬達</text>
+            <text x="474" y="78" fill="#475569" font-size="10.5" text-anchor="middle">正常通電中</text>
+            <!-- Labels + / - -->
+            <text x="235" y="32" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">+24V 正極</text>
+            <text x="362" y="102" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">0V 負極</text>
+            <!-- Probes & Meter -->
+            <path d="M 235 48 L 235 128 L 258 128" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <path d="M 315 87 L 315 128 L 302 128" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="180" y="114" width="204" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="282" y="132" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">電表顯示：+24.05 V</text>
+            <text x="282" y="149" fill="#78350f" font-size="9.5" text-anchor="middle">紅正黑負並聯跨接（接反變 -24.05V）</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#1e3a8a; line-height:1.5;">
+            • <strong>探棒擺法：</strong>「並聯」像兩隻腳跨在河流兩岸！<strong>紅棒點正極 (+)、黑棒點負極 (0V)</strong>。<br>
+            • 若紅黑不小心點反只會出現「<code>-24.05V</code>」負號，不會壞表！記住看到負號＝你拿反邊了。
+          </div>
+        </div>
+
+        <!-- Panel 2: AC Voltage -->
+        <div style="background:#fffbeb; border:2px solid #d97706; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#b45309;">2. 交流電壓 (V∿ AC)｜插座、變頻器進線</strong>
+            <span style="background:#d97706; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">⚡ 通電並聯｜⚠️高壓防觸電</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">🔌 插孔：<strong>紅插 VΩ</strong> ／ <strong>黑插 COM</strong> ｜ 轉盤選 <strong>V∿ 600V+</strong></div>
+          <svg viewBox="0 0 540 168" width="100%" style="background:#fff; border:1px solid #fde68a; border-radius:8px; display:block;">
+            <!-- Outlet box -->
+            <rect x="34" y="24" width="145" height="92" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <text x="106" y="42" fill="#475569" font-size="11" font-weight="bold" text-anchor="middle">牆壁插座 / 變頻器 R-S-T</text>
+            <rect x="64" y="58" width="12" height="32" rx="2" fill="#0f172a"/>
+            <rect x="134" y="58" width="12" height="32" rx="2" fill="#0f172a"/>
+            <text x="70" y="106" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">火線 L</text>
+            <text x="140" y="106" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">零線 N</text>
+            <!-- Red & Black Probe wires -->
+            <path d="M 70 74 L 70 136 L 235 136" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+            <path d="M 140 74 L 140 124 L 235 124" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+            <!-- Meter display -->
+            <rect x="235" y="96" width="150" height="54" rx="8" fill="#1e293b"/>
+            <text x="310" y="121" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle">220.4 V∿</text>
+            <text x="310" y="140" fill="#cbd5e1" font-size="10" text-anchor="middle">紅黑棒對調讀值完全一樣！</text>
+            <!-- Safety Callout -->
+            <rect x="400" y="24" width="122" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="461" y="48" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">⚠️ 防觸電鐵則</text>
+            <text x="461" y="72" fill="#7f1d1d" font-size="10.5" text-anchor="middle">手指必握在</text>
+            <text x="461" y="88" fill="#7f1d1d" font-size="10.5" text-anchor="middle">探棒「護環後方」</text>
+            <text x="461" y="110" fill="#7f1d1d" font-size="10.5" text-anchor="middle">量三相電請</text>
+            <text x="461" y="126" fill="#7f1d1d" font-size="10.5" font-weight="bold" text-anchor="middle">R-S / S-T / T-R</text>
+            <text x="461" y="142" fill="#7f1d1d" font-size="10" text-anchor="middle">兩兩互量看平衡</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#78350f; line-height:1.5;">
+            • <strong>探棒擺法：</strong>一樣「並聯」插進兩孔或鎖緊兩顆端子螺絲，<strong>交流電沒有正負極，不用分紅黑誰左誰右</strong>！<br>
+            • 量變頻器進線時，<code>R-S</code>、<code>S-T</code>、<code>T-R</code> 三組都應顯示平衡的 <code>220V</code> (或 <code>380V</code>)。
+          </div>
+        </div>
+
+        <!-- Panel 3: Resistance -->
+        <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#15803d;">3. 電阻 (Ω Resistance)｜馬達線圈、煞車電阻</strong>
+            <span style="background:#dc2626; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">🛑 必先關電＋拆開一端線！</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">🔌 插孔：<strong>紅插 VΩ</strong> ／ <strong>黑插 COM</strong> ｜ 轉盤選 <strong>Ω</strong></div>
+          <svg viewBox="0 0 540 168" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; display:block;">
+            <!-- Circuit board lines -->
+            <line x1="25" y1="62" x2="115" y2="62" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4"/>
+            <text x="68" y="46" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">✂️ 已斷電並拆開</text>
+            <!-- Gap showing disconnected! -->
+            <circle cx="115" cy="62" r="4" fill="#dc2626"/>
+            <circle cx="152" cy="62" r="5" fill="#16a34a"/>
+            <!-- Resistor Symbol -->
+            <line x1="152" y1="62" x2="195" y2="62" stroke="#0f172a" stroke-width="3"/>
+            <rect x="195" y="42" width="125" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+            <text x="257" y="67" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">煞車電阻 / 線圈</text>
+            <line x1="320" y1="62" x2="365" y2="62" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="365" cy="62" r="5" fill="#16a34a"/>
+            <line x1="365" y1="62" x2="505" y2="62" stroke="#64748b" stroke-width="2.5"/>
+            <!-- Red and Black probes touching both sides of Resistor -->
+            <path d="M 172 62 L 172 130 L 210 130" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+            <path d="M 342 62 L 342 130 L 310 130" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+            <rect x="210" y="106" width="100" height="44" rx="6" fill="#0f172a"/>
+            <text x="260" y="126" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle">40.2 Ω</text>
+            <text x="260" y="142" fill="#cbd5e1" font-size="9.5" text-anchor="middle">不分紅黑方向</text>
+            <!-- Finger warning -->
+            <rect x="385" y="92" width="142" height="62" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="456" y="112" fill="#b91c1c" font-size="10.5" font-weight="bold" text-anchor="middle">❌ 手指別捏住金屬針!</text>
+            <text x="456" y="129" fill="#7f1d1d" font-size="9.8" text-anchor="middle">人體電阻約幾十 kΩ</text>
+            <text x="456" y="144" fill="#7f1d1d" font-size="9.8" text-anchor="middle">同捏兩針會把數字拉歪</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#14532d; line-height:1.5;">
+            • <strong>為什麼必拆開一頭再量？</strong> 沒拆開的話，電路板背後其他電線會偷偷「繞道並聯」，量出來永遠比真實電阻小很多！<br>
+            • 量 <code>0.x Ω</code> 極小電阻前，先碰兩棒按一下 <strong>REL 歸零</strong>，再量元件兩腳會最準確。
+          </div>
+        </div>
+
+        <!-- Panel 4: Capacitance -->
+        <div style="background:#fdf2f8; border:2px solid #db2777; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#be185d;">4. 電容 (┤├ Capacitance)｜馬達助跑電容、電解電容</strong>
+            <span style="background:#dc2626; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">🛑 拆下＋必先放電到 0V！</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">🔌 插孔：<strong>紅插 VΩ┤├</strong> ／ <strong>黑插 COM</strong> ｜ 轉盤選 <strong>┤├</strong></div>
+          <svg viewBox="0 0 540 168" width="100%" style="background:#fff; border:1px solid #fbcfe8; border-radius:8px; display:block;">
+            <!-- Left box: Pre-discharge step -->
+            <rect x="14" y="18" width="150" height="132" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="89" y="38" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">步驟 ① 先放電！</text>
+            <text x="89" y="60" fill="#7f1d1d" font-size="10.2" text-anchor="middle">• ＜50V：絕緣起子</text>
+            <text x="89" y="75" fill="#7f1d1d" font-size="10.2" text-anchor="middle">  短接兩腳 2 秒</text>
+            <text x="89" y="96" fill="#7f1d1d" font-size="10.2" text-anchor="middle">• ≥50V：1k~10kΩ</text>
+            <text x="89" y="111" fill="#7f1d1d" font-size="10.2" text-anchor="middle">  水泥大電阻放 10 秒</text>
+            <text x="89" y="135" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">✓ V⎓ 確認 0.00V 再量</text>
+            <!-- Electrolytic Capacitor -->
+            <rect x="220" y="24" width="110" height="68" rx="8" fill="#1e293b"/>
+            <!-- White negative stripe -->
+            <rect x="305" y="24" width="18" height="68" rx="2" fill="#e2e8f0"/>
+            <text x="314" y="52" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">-</text>
+            <text x="314" y="68" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">-</text>
+            <text x="262" y="54" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">電解電容</text>
+            <text x="262" y="71" fill="#f9a8d4" font-size="10.5" text-anchor="middle">標 100 μF</text>
+            <!-- Long leg (+) and short leg (-) -->
+            <line x1="242" y1="92" x2="242" y2="128" stroke="#64748b" stroke-width="4"/>
+            <line x1="312" y1="92" x2="312" y2="116" stroke="#64748b" stroke-width="4"/>
+            <text x="218" y="114" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="end">長腳 (+)</text>
+            <text x="332" y="110" fill="#0f172a" font-size="11" font-weight="bold">短腳(-白紋)</text>
+            <!-- Red & Black Probe connections -->
+            <circle cx="242" cy="126" r="5" fill="#dc2626"/>
+            <circle cx="312" cy="116" r="5" fill="#0f172a"/>
+            <path d="M 242 131 L 242 146 L 405 146" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <path d="M 312 121 L 312 136 L 405 136" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- Readout box -->
+            <rect x="405" y="106" width="122" height="48" rx="6" fill="#0f172a"/>
+            <text x="466" y="128" fill="#f472b6" font-size="13.5" font-weight="bold" text-anchor="middle">101.4 μF</text>
+            <text x="466" y="144" fill="#cbd5e1" font-size="9.5" text-anchor="middle">壓住等 2~3 秒穩定</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#831843; line-height:1.5;">
+            • <strong>探棒擺法：</strong>大電容需先放電再拆下！若是有分正負極的圓筒電解電容，<strong>紅棒點長腳 (+)、黑棒點有白色豎線的那側短腳 (-)</strong>（馬達進相方塊電容則無正負極之分）。
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 14: 直流／交流「電流 (A/mA)」串聯探棒擺法 vs 勾表 (Clamp Meter) 安全量測完整對照圖
+DIAGRAMS.append({
+    "name": "fig14-probe-placement-current-clamp",
+    "width": 1280,
+    "height": 830,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 14｜最常接錯炸表！直流 / 交流電流 (A / mA) 串聯擺法 vs 勾表安全夾法</h1>
+          <p>為什麼量電流「絕不能像電壓一樣並聯跨接」？搞懂拆線串聯「裝水表」原理、紅棒改插孔位置與勾表單線夾法</p>
+        </div>
+        <span class="banner-tag">FIG. 14 電流串聯與勾表擺法</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px; padding:16px 22px;">
+        <!-- Left Column: Parallel Error vs Series Correct -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Top Error Box -->
+          <div style="background:#fef2f2; border:2px solid #dc2626; border-radius:12px; padding:12px 14px;">
+            <strong style="font-size:14.5px; color:#dc2626;">❌ 致命錯誤：拿「電流檔 (10A孔)」像電壓一樣並聯跨接！</strong>
+            <svg viewBox="0 0 540 135" width="100%" style="background:#fff; border:1px solid #fecaca; border-radius:8px; margin-top:6px; display:block;">
+              <rect x="20" y="25" width="90" height="58" rx="6" fill="#1e293b"/>
+              <text x="65" y="50" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">24V 電源</text>
+              <text x="65" y="67" fill="#fca5a5" font-size="10" text-anchor="middle">大電流湧出!</text>
+              <line x1="110" y1="38" x2="430" y2="38" stroke="#dc2626" stroke-width="3"/>
+              <line x1="110" y1="70" x2="430" y2="70" stroke="#0f172a" stroke-width="3"/>
+              <rect x="430" y="26" width="88" height="56" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+              <text x="474" y="58" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">馬達/負載</text>
+              <!-- Wrong Meter in parallel -->
+              <line x1="205" y1="38" x2="205" y2="92" stroke="#dc2626" stroke-width="3"/>
+              <line x1="285" y1="70" x2="285" y2="92" stroke="#0f172a" stroke-width="3"/>
+              <rect x="135" y="92" width="210" height="34" rx="6" fill="#dc2626"/>
+              <text x="240" y="113" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">💥 BANG! 直接短路炸保險絲!</text>
+              <text x="436" y="106" fill="#b91c1c" font-size="10.2" font-weight="bold" text-anchor="middle">電表電流孔內部是粗銅線</text>
+              <text x="436" y="122" fill="#7f1d1d" font-size="9.8" text-anchor="middle">跨接等於直接拿鐵絲短路!</text>
+            </svg>
+          </div>
+
+          <!-- Bottom Correct Series Box -->
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:12px; padding:12px 14px; flex:1;">
+            <strong style="font-size:14.5px; color:#15803d;">✅ 三用電表唯一正確電流擺法：「把電線切開 → 串聯裝水表」</strong>
+            <div style="font-size:11.5px; color:#334155; margin:4px 0 6px;">🛑 先關電拆一端 ➔ 🔌 <strong>紅插【10A】或【mA】孔、黑插【COM】</strong> ➔ 轉盤選 <strong>A⎓(直流) / A∿(交流)</strong></div>
+            <svg viewBox="0 0 540 208" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; display:block;">
+              <!-- Power supply -->
+              <rect x="18" y="34" width="90" height="72" rx="8" fill="#1e293b"/>
+              <text x="63" y="65" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">電源 (+ / -)</text>
+              <text x="63" y="83" fill="#38bdf8" font-size="10" text-anchor="middle">直流或交流</text>
+              <!-- Top positive line broken! -->
+              <line x1="108" y1="50" x2="185" y2="50" stroke="#dc2626" stroke-width="3.5"/>
+              <circle cx="185" cy="50" r="5" fill="#dc2626"/>
+              <text x="242" y="32" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">✂️ 拆開螺絲做成斷口 (讓電走進電表)</text>
+              <line x1="305" y1="50" x2="430" y2="50" stroke="#0f172a" stroke-width="3.5"/>
+              <circle cx="305" cy="50" r="5" fill="#0f172a"/>
+              <!-- Return wire -->
+              <line x1="108" y1="90" x2="430" y2="90" stroke="#475569" stroke-width="3"/>
+              <!-- Load -->
+              <rect x="430" y="34" width="92" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text x="476" y="66" fill="#1e40af" font-size="12" font-weight="bold" text-anchor="middle">馬達 / 燈泡</text>
+              <text x="476" y="84" fill="#3b82f6" font-size="10" text-anchor="middle">負載吃電中</text>
+              <!-- Series loop through Meter -->
+              <path d="M 185 50 L 185 142 L 210 142" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <text x="155" y="114" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="end">電流流進</text>
+              <text x="155" y="128" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="end">紅棒 ⬇</text>
+              <path d="M 305 50 L 305 142 L 285 142" fill="none" stroke="#0f172a" stroke-width="3"/>
+              <text x="335" y="114" fill="#0f172a" font-size="10.5" font-weight="bold">⬆ 黑棒流出</text>
+              <text x="335" y="128" fill="#0f172a" font-size="10.5" font-weight="bold">進馬達</text>
+              <!-- Multimeter in series -->
+              <rect x="195" y="122" width="108" height="66" rx="8" fill="#0f172a" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="249" y="146" fill="#4ade80" font-size="13.5" font-weight="bold" text-anchor="middle">1.85 A</text>
+              <text x="249" y="164" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">紅插 [10A] 孔</text>
+              <text x="249" y="179" fill="#cbd5e1" font-size="10" text-anchor="middle">黑插 [COM] 孔</text>
+            </svg>
+            <div style="margin-top:8px; background:#fef3c7; border:1px solid #f59e0b; border-radius:6px; padding:7px 10px; font-size:11.8px; color:#92400e; line-height:1.45;">
+              🚨 <strong>量完電流的第一秒鐵則：</strong>立刻把紅棒從【<code>10A / mA</code> 孔】拔回【<code>VΩ</code> 孔】！忘記拔回下次拿去量 24V 或插座電壓就會當場爆保險絲！
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Clamp Meter Beginner Hero -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:#f0f9ff; border:2px solid #0284c7; border-radius:12px; padding:12px 14px; flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:14.5px; color:#0369a1;">🛡️ 初學者首選：勾表 (Clamp Meter) 安全免拆線量電流！</strong>
+              <span style="background:#0284c7; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">不斷電｜零爆炸風險</span>
+            </div>
+            <p style="font-size:12px; color:#334155; margin-bottom:8px; line-height:1.5;">
+              不想拆線又怕接錯炸電表？現場只要 1 安培以上馬達／設備電流，拿「<strong>勾表</strong>」（注意：量交流買 AC 勾表，連直流 24V 也要量則買 <strong>AC/DC 交直流兩用勾表</strong>）套外皮一夾就讀出電流！
+            </p>
+
+            <!-- Clamp Right SVG -->
+            <svg viewBox="0 0 540 158" width="100%" style="background:#fff; border:2px solid #22c55e; border-radius:8px; margin-bottom:10px; display:block;">
+              <rect x="10" y="8" width="142" height="22" rx="4" fill="#16a34a"/>
+              <text x="81" y="23" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">✅ 正確：只夾單獨一條線!</text>
+              <!-- Two separate wires -->
+              <line x1="25" y1="68" x2="375" y2="68" stroke="#dc2626" stroke-width="6"/>
+              <text x="70" y="56" fill="#dc2626" font-size="11" font-weight="bold">火線 / +24V (去電 →)</text>
+              <line x1="25" y1="118" x2="375" y2="118" stroke="#0f172a" stroke-width="6"/>
+              <text x="70" y="140" fill="#0f172a" font-size="11" font-weight="bold">零線 / 0V (回電 ←)</text>
+              <!-- Clamp Jaw around ONLY top wire -->
+              <ellipse cx="245" cy="68" rx="22" ry="30" fill="none" stroke="#eab308" stroke-width="8"/>
+              <rect x="275" y="42" width="120" height="58" rx="8" fill="#1e293b"/>
+              <text x="335" y="68" fill="#4ade80" font-size="15" font-weight="bold" text-anchor="middle">2.45 A</text>
+              <text x="335" y="87" fill="#cbd5e1" font-size="10" text-anchor="middle">單線磁場完整讀出!</text>
+              <rect x="410" y="34" width="115" height="90" rx="6" fill="#ecfdf5" stroke="#16a34a"/>
+              <text x="467" y="58" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">去電箱找分線!</text>
+              <text x="467" y="78" fill="#166534" font-size="9.8" text-anchor="middle">開關 (NFB) 端點</text>
+              <text x="467" y="94" fill="#166534" font-size="9.8" text-anchor="middle">的線都是單條分開</text>
+              <text x="467" y="110" fill="#166534" font-size="9.8" text-anchor="middle">剝開護套處隨手夾</text>
+            </svg>
+
+            <!-- Clamp Wrong SVG -->
+            <svg viewBox="0 0 540 158" width="100%" style="background:#fff; border:2px solid #ef4444; border-radius:8px; display:block;">
+              <rect x="10" y="8" width="196" height="22" rx="4" fill="#dc2626"/>
+              <text x="108" y="23" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">❌ 新手 90% 常錯：整條電纜一起夾!</text>
+              <!-- Outer cable sheath wrapping 2 wires -->
+              <rect x="25" y="50" width="350" height="54" rx="14" fill="#475569"/>
+              <line x1="35" y1="66" x2="365" y2="66" stroke="#ef4444" stroke-width="5"/>
+              <line x1="35" y1="90" x2="365" y2="90" stroke="#94a3b8" stroke-width="5"/>
+              <text x="25" y="144" fill="#b91c1c" font-size="10.8" font-weight="bold">⚠️ 去 +2.45A 與 回 -2.45A 同時包在裡面 ➔ 磁場互相抵銷！</text>
+              <!-- Clamp Jaw around BOTH wires -->
+              <ellipse cx="245" cy="77" rx="22" ry="38" fill="none" stroke="#eab308" stroke-width="8"/>
+              <rect x="278" y="48" width="122" height="58" rx="8" fill="#1e293b"/>
+              <text x="339" y="74" fill="#f87171" font-size="15" font-weight="bold" text-anchor="middle">0.00 A</text>
+              <text x="339" y="93" fill="#cbd5e1" font-size="10" text-anchor="middle">誤以為沒吃電!</text>
+              <rect x="412" y="42" width="113" height="82" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+              <text x="468" y="66" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">記得口訣:</text>
+              <text x="468" y="86" fill="#7f1d1d" font-size="10" text-anchor="middle">電線有幾芯?</text>
+              <text x="468" y="102" fill="#7f1d1d" font-size="10" font-weight="bold" text-anchor="middle">夾「單一條」才對!</text>
+            </svg>
+          </div>
+
+          <!-- Summary Cheat Sheet Card -->
+          <div style="background:#1e293b; color:#fff; border-radius:10px; padding:11px 14px; font-size:12px; line-height:1.55;">
+            <strong style="color:#fde047;">📋 五大物理量探棒擺法一句話總口訣（存手機現場看！）：</strong><br>
+            1. <strong>直／交流電壓 (V⎓/V∿)</strong>：<code>開電 ＋ 並聯跨接兩點</code>（紅 VΩ、黑 COM）。<br>
+            2. <strong>電阻 (Ω) ＆ 電容 (┤├)</strong>：<code>關電 ＋ 拆開一端 (電容先放電!) ＋ 並聯夾兩腳</code>。<br>
+            3. <strong>直／交流電流 (A/mA)</strong>：<code>拆開電線 ＋ 串聯當水表</code>（紅改插 <code>10A</code>孔，或改用<strong>勾表只夾單條線</strong>）！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 15: 導通蜂鳴檔 (•)))) 三大實戰探棒擺法、正反向好壞解讀與抓漏電/半斷線圖解
+DIAGRAMS.append({
+    "name": "fig15-probe-placement-continuity",
+    "width": 1280,
+    "height": 830,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 15｜導通蜂鳴檔 (•))) Continuity) 怎麼用？探棒擺法與三大抓鬼場景全圖解</h1>
+          <p>關掉電源再量！看懂「起手碰兩針測試」、「抓電線斷芯/保險絲」、「抓電源短路與馬達碰殼漏電」，以及為什麼「沒叫有數字」也算通！</p>
+        </div>
+        <span class="banner-tag">FIG. 15 導通檔實戰擺法</span>
+      </div>
+      <div class="body-pad" style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; padding:16px 22px;">
+        <!-- Panel 1: Pre-check -->
+        <div style="background:#f8fafc; border:2px solid #475569; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#0f172a;">步驟 0｜每次測前必做「碰針自檢」+ 插孔確認</strong>
+            <span style="background:#dc2626; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">🛑 必須關掉設備總電源!</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">🔌 插孔：<strong>紅插 VΩ</strong> ／ <strong>黑插 COM</strong> ｜ 轉盤轉到 <strong>•)))</strong>（若與 Ω 共用，按 <strong>SELECT</strong> 切出喇叭）</div>
+          <svg viewBox="0 0 540 164" width="100%" style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; display:block;">
+            <!-- Red and Black probes touching tip-to-tip -->
+            <line x1="65" y1="82" x2="215" y2="82" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+            <polygon points="215,77 248,82 215,87" fill="#94a3b8"/>
+            <line x1="475" y1="82" x2="325" y2="82" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+            <polygon points="325,77 292,82 325,87" fill="#94a3b8"/>
+            <!-- Spark / Sound wave -->
+            <circle cx="270" cy="82" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="4"/>
+            <text x="270" y="79" fill="#15803d" font-size="11.5" font-weight="bold" text-anchor="middle">互碰!</text>
+            <text x="270" y="95" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">🔊 嗶—</text>
+            <rect x="135" y="16" width="270" height="36" rx="6" fill="#0f172a"/>
+            <text x="270" y="39" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle">✓ 螢幕顯示 0.0 ~ 0.3 Ω ＋ 長響「嗶！」</text>
+            <text x="270" y="138" fill="#475569" font-size="11" font-weight="bold" text-anchor="middle">這步就像敲麥克風『喂喂』：如果碰在一起竟不會叫，代表你忘記按 SELECT 或探棒線斷了！</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#334155; line-height:1.5;">
+            • <strong>為什麼要先關電才能用導通檔？</strong> 導通檔運作時電表自己會吐出一點小電去試探線路通不通；如果對象還通著電，外面的高壓電倒灌進電表會瞬間誤差甚至損壞保護電路！
+          </div>
+        </div>
+
+        <!-- Panel 2: Wire / Fuse Check (Want Beep) -->
+        <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#15803d;">實戰 A｜抓「電線內斷線」＆「保險絲」👉 會叫才好!</strong>
+            <span style="background:#16a34a; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">目標：要聽到「嗶！」</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">📌 擺法：拔開線頭兩端 ➔ <strong>紅棒點這頭金屬針、黑棒點同一條線的另一頭</strong></div>
+          <svg viewBox="0 0 540 164" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; display:block;">
+            <!-- Wire & Drag chain flex -->
+            <path d="M 55 56 C 145 56, 175 104, 265 104 C 355 104, 385 56, 475 56" fill="none" stroke="#eab308" stroke-width="8"/>
+            <path d="M 55 56 C 145 56, 175 104, 265 104 C 355 104, 385 56, 475 56" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6"/>
+            <circle cx="55" cy="56" r="6" fill="#dc2626"/>
+            <circle cx="475" cy="56" r="6" fill="#0f172a"/>
+            <text x="55" y="34" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">🔴 紅棒點起點</text>
+            <text x="475" y="34" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">⚫ 黑棒點終點</text>
+            <!-- Hand bend callout -->
+            <rect x="172" y="18" width="196" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="270" y="35" fill="#92400e" font-size="10.8" font-weight="bold" text-anchor="middle">🤚 一邊量一邊用手凹折這段線!</text>
+            <text x="270" y="51" fill="#78350f" font-size="10" text-anchor="middle">抓外皮完好但裡面銅絲「半斷裂」絕招</text>
+            <!-- Bottom outcomes -->
+            <rect x="20" y="118" width="155" height="36" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="97" y="135" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">長響 嗶— (0.2Ω)</text>
+            <text x="97" y="149" fill="#166534" font-size="9.5" text-anchor="middle">✅ 完好暢通沒斷!</text>
+
+            <rect x="190" y="118" width="160" height="36" rx="5" fill="#fef9c3" stroke="#ca8a04"/>
+            <text x="270" y="135" fill="#a16207" font-size="10.5" font-weight="bold" text-anchor="middle">嗶…停…嗶 斷續跳動</text>
+            <text x="270" y="149" fill="#854d0e" font-size="9.5" text-anchor="middle">⚠️ 抓到拖鏈內部快斷線!</text>
+
+            <rect x="365" y="118" width="155" height="36" rx="5" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="442" y="135" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">安靜 ＋ 顯示 OL</text>
+            <text x="442" y="149" fill="#991b1b" font-size="9.5" text-anchor="middle">❌ 徹底斷芯 / 保險絲燒斷!</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#14532d; line-height:1.5;">
+            • <strong>同樣擺法測玻璃／陶瓷保險絲：</strong>拿下來把紅黑棒夾在保險絲兩頭金屬帽，<strong>會「嗶」就是好的、沒聲音顯示 <code>OL</code> 就代表裡面熔斷必須換新</strong>（別只用眼睛看，很多裂痕細到肉眼看不見！）。
+          </div>
+        </div>
+
+        <!-- Panel 3: Short Circuit & Ground Fault Check (Silence OL is GOOD!) -->
+        <div style="background:#fef2f2; border:2px solid #dc2626; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#dc2626;">實戰 B｜查「電源短路」＆「馬達漏電」👉 不叫才好!</strong>
+            <span style="background:#0284c7; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px;">目標：要安靜 OL！</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">📌 擺法：關電拆線後 ➔ <strong>紅棒點動力線/正極、黑棒點「負極」或「機器金屬外殼」</strong></div>
+          <svg viewBox="0 0 540 164" width="100%" style="background:#fff; border:1px solid #fecaca; border-radius:8px; display:block;">
+            <!-- Motor metal housing -->
+            <rect x="38" y="26" width="190" height="86" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+            <text x="133" y="54" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">馬達鐵殼 / 機台接地金屬</text>
+            <text x="133" y="74" fill="#475569" font-size="10.5" text-anchor="middle">內部銅線正常應與鐵殼完全隔離</text>
+            <!-- Wire coming out -->
+            <line x1="228" y1="68" x2="315" y2="68" stroke="#f59e0b" stroke-width="6"/>
+            <circle cx="315" cy="68" r="6" fill="#dc2626"/>
+            <text x="325" y="48" fill="#dc2626" font-size="11" font-weight="bold">🔴 紅棒點馬達接線</text>
+            <!-- Black probe on housing -->
+            <circle cx="133" cy="112" r="6" fill="#0f172a"/>
+            <text x="133" y="138" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">⚫ 黑棒點裸露鐵殼螺絲</text>
+            <!-- Results -->
+            <rect x="345" y="72" width="180" height="38" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="435" y="90" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">安靜無聲 ＋ 顯示 OL</text>
+            <text x="435" y="104" fill="#1e40af" font-size="9.5" text-anchor="middle">✅ 絕緣正常！可安心送電開機</text>
+
+            <rect x="345" y="118" width="180" height="38" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="435" y="135" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">🚨 竟然「嗶——！」</text>
+            <text x="435" y="149" fill="#991b1b" font-size="9.5" text-anchor="middle">❌ 抓到線皮磨破碰殼漏電短路!</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#7f1d1d; line-height:1.5;">
+            • <strong>送電前保命檢查：</strong>剛裝好新變頻器或電源供應器時，先拿導通檔點點看 <code>+24V</code> 與 <code>0V</code> 之間或馬達線與機殼之間——<strong>必須靜音顯示 <code>OL</code></strong>，若竟響起嗶聲代表某條線壓破皮短路，絕對不可開電！
+          </div>
+        </div>
+
+        <!-- Panel 4: Beginner Trap (Silent but has number like 45.2 Ohm!) -->
+        <div style="background:#f5f3ff; border:2px solid #7c3aed; border-radius:12px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:15px; color:#6d28d9;">初學者最大陷阱｜沒發出「嗶」聲，但螢幕顯示數字 (如 45.2 Ω)？</strong>
+            <span style="background:#7c3aed; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px; white-space:nowrap;">≠ 斷路！其實有通</span>
+          </div>
+          <div style="font-size:11.5px; color:#334155; margin-bottom:6px;">💡 很多初學者以為「不響＝斷掉」！事實上大多數電表只會在電阻「小於 30~50 Ω」時才會嗶嗶叫！</div>
+          <svg viewBox="0 0 540 164" width="100%" style="background:#fff; border:1px solid #ddd6fe; border-radius:8px; display:block;">
+            <!-- Bar scale 0 to OL -->
+            <rect x="25" y="22" width="150" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="100" y="45" fill="#15803d" font-size="12" font-weight="bold" text-anchor="middle">0.0 ~ 30 Ω 區間</text>
+            <text x="100" y="65" fill="#166534" font-size="11" font-weight="bold" text-anchor="middle">🔊 會叫「嗶——！」</text>
+
+            <rect x="190" y="22" width="165" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="272" y="45" fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle">50 ~ 2000 Ω 區間</text>
+            <text x="272" y="65" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">🔇 不會叫，但有數字!</text>
+
+            <rect x="370" y="22" width="145" height="58" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="442" y="45" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">無窮大 區間</text>
+            <text x="442" y="65" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">🔇 不叫 ＋ 顯示 OL</text>
+
+            <!-- Explanations bottom -->
+            <rect x="25" y="94" width="490" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="270" y="116" fill="#4c1d95" font-size="11.5" font-weight="bold" text-anchor="middle">👉 實戰例子：拿蜂鳴檔量馬達線圈、繼電器線圈或電磁閥，常顯示「45Ω ~ 600Ω」卻安靜不叫！</text>
+            <text x="270" y="136" fill="#334155" font-size="11" text-anchor="middle">記住：只要螢幕有數字（不是 OL），代表它「有導通沒燒斷」！想精準看阻值直接切換到 Ω 檔讀取。</text>
+          </svg>
+          <div style="margin-top:8px; font-size:12px; color:#4c1d95; line-height:1.5;">
+            • <strong>一句話記住導通三種判讀：</strong> ① 叫＋接近 <code>0Ω</code>＝像銅線直通； ② 沒叫＋有數字（例如 <code>45.2Ω</code>）＝有通只是繞很多圈有阻值； ③ 沒叫＋寫 <code>OL</code>＝徹底斷開！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 16: 電容安全「取下／拆解」完整步驟圖解（鎖螺絲端子款 vs PCB 電路板焊錫款）
+DIAGRAMS.append({
+    "name": "fig16-safe-capacitor-removal",
+    "width": 1280,
+    "height": 840,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 16｜電容要如何「安全取下」？從拆前放電記極性到鎖螺絲＆電路板拆焊全步驟</h1>
+          <p>千萬別帶電伸手拆、別直接暴力硬扯焊腳！一次學會「工業端子插片款」與「PCB 焊在板子上」兩種電容的無傷安全拆法</p>
+        </div>
+        <span class="banner-tag">FIG. 16 電容安全拆取圖解</span>
+      </div>
+      <div class="body-pad" style="padding:16px 22px; display:flex; flex-direction:column; gap:14px;">
+        <!-- Top Bar: Step 0 Pre-Removal Golden Rules -->
+        <div style="background:#fef2f2; border:2px solid #dc2626; border-radius:12px; padding:10px 14px;">
+          <div style="font-size:14.5px; font-weight:800; color:#dc2626; margin-bottom:6px;">🛑 動手拆任何電容前！必做的「保命三動作」（缺一不可）</div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; font-size:11.8px;">
+            <div style="background:#fff; border:1px solid #fecaca; border-radius:8px; padding:8px 10px;">
+              <strong style="color:#b91c1c;">① 斷電等待 5 分鐘 (LOTO)</strong><br>
+              關掉總開關並拔下插頭，大電源／變頻器先等 3~5 分鐘讓內部洩放電阻耗掉大部分高壓電。
+            </div>
+            <div style="background:#fff; border:1px solid #fecaca; border-radius:8px; padding:8px 10px;">
+              <strong style="color:#b91c1c;">② 拆之前就先「量電 ➔ 放電」</strong><br>
+              還沒拆離板子前，先用 <code>V⎓</code> 量背腳殘電！＜50V 用起子、≥50V 用水泥電阻放電，親眼看變 <code>0.00V</code> 才動手！
+            </div>
+            <div style="background:#fff; border:1px solid #fecaca; border-radius:8px; padding:8px 10px;">
+              <strong style="color:#b91c1c;">③ 先拿手機拍照記「極性方向」</strong><br>
+              一定要拍清楚電解電容<strong>「白色條紋負極 (-) 朝哪邊」</strong>！裝新電容時反裝送電會當場噴煙爆開！
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 2 Columns: Type A (Terminal Screw/Lug) vs Type B (PCB Desolder) -->
+        <div style="display:grid; grid-template-columns: 0.92fr 1.18fr; gap:16px;">
+          <!-- Left: Industrial Screw / Spade Capacitor Removal -->
+          <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:14.5px; color:#1d4ed8;">類型 A｜工業「插片 / 鎖螺絲式」大電容拆法</strong>
+              <span style="background:#2563eb; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:99px;">東方馬達 / 變頻器常見</span>
+            </div>
+            <svg viewBox="0 0 470 230" width="100%" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; display:block;">
+              <!-- Cap Body -->
+              <rect x="30" y="38" width="128" height="125" rx="8" fill="#1e293b"/>
+              <text x="94" y="92" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">馬達助跑 / 母線電容</text>
+              <text x="94" y="112" fill="#93c5fd" font-size="10.5" text-anchor="middle">(方塊或大型鋁圓罐)</text>
+              <!-- Two top lugs -->
+              <rect x="58" y="20" width="16" height="18" fill="#94a3b8"/>
+              <rect x="114" y="20" width="16" height="18" fill="#94a3b8"/>
+              <!-- Connectors + wires -->
+              <rect x="52" y="8" width="28" height="14" rx="2" fill="#fde047" stroke="#ca8a04"/>
+              <line x1="66" y1="8" x2="66" y2="1" stroke="#dc2626" stroke-width="4"/>
+              <text x="155" y="24" fill="#15803d" font-size="10.8" font-weight="bold">👈 捏住「黃色硬殼插片」平行拔出!</text>
+              <text x="155" y="42" fill="#dc2626" font-size="10.5" font-weight="bold">❌ 嚴禁用手拉扯後方軟電線 (會扯斷!)</text>
+              <!-- Lock clip note -->
+              <rect x="180" y="64" width="275" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="192" y="85" fill="#0f172a" font-size="11" font-weight="bold">1. 插片端子若有「防脫小彈片」：</text>
+              <text x="192" y="103" fill="#334155" font-size="10.5">先拿尖嘴鉗/手指輕壓中間釋放鈕再抽，別硬撬!</text>
+              <text x="192" y="121" fill="#334155" font-size="10.5">拔下若有多線，立即貼紙膠帶標記「紅 / 白」線號。</text>
+              <!-- Screw & Pad note -->
+              <rect x="180" y="142" width="275" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+              <text x="192" y="162" fill="#92400e" font-size="11" font-weight="bold">2. 鎖螺絲款 ＋ 拆下後擺放禁忌：</text>
+              <text x="192" y="180" fill="#78350f" font-size="10.5">• 用絕緣柄起子轉下螺絲，小墊片收進磁吸碗防遺失。</text>
+              <text x="192" y="198" fill="#78350f" font-size="10.5">• 取下後放乾燥桌面，絕不可把兩根腳擺在鐵桌上短路!</text>
+            </svg>
+            <div style="margin-top:8px; font-size:12px; color:#1e3a8a; line-height:1.5;">
+              • <strong>小秘訣（防極高壓回充效應）：</strong>超大變頻器鋁罐電容放完電拆下放旁邊 10 分鐘後，金屬電極有時會自己「回魂 (Dielectric Absorption)」浮出幾十伏電，拆下後兩腳若不用時可拿一條小短線夾住保持 <code>0V</code>！
+            </div>
+          </div>
+
+          <!-- Right: PCB Desoldering 4 Steps -->
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:12px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:14.5px; color:#15803d;">類型 B｜「焊在電路板 (PCB) 上」圓筒電解電容無傷拆法 4 步驟</strong>
+              <span style="background:#16a34a; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:99px;">COSEL 電源板 / 驅動板</span>
+            </div>
+            <svg viewBox="0 0 610 230" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; display:block;">
+              <!-- Step 1 -->
+              <rect x="12" y="12" width="140" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="20" y="18" width="124" height="22" rx="4" fill="#0284c7"/>
+              <text x="82" y="33" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Step 1 刮膠 + 補新錫</text>
+              <!-- PCB Cap drawing -->
+              <rect x="52" y="54" width="60" height="44" rx="4" fill="#1e293b"/>
+              <line x1="68" y1="98" x2="68" y2="122" stroke="#64748b" stroke-width="3"/>
+              <line x1="96" y1="98" x2="96" y2="122" stroke="#64748b" stroke-width="3"/>
+              <rect x="24" y="116" width="116" height="10" fill="#16a34a"/>
+              <text x="82" y="148" fill="#0f172a" font-size="10.2" font-weight="bold" text-anchor="middle">舊無鉛錫難融化!</text>
+              <text x="82" y="165" fill="#334155" font-size="9.5" text-anchor="middle">1. 先刮除固定用白/黃膠</text>
+              <text x="82" y="181" fill="#334155" font-size="9.5" text-anchor="middle">2. 兩腳各點一點新錫</text>
+              <text x="82" y="197" fill="#0369a1" font-size="9.5" font-weight="bold" text-anchor="middle">熱傳導瞬間加快 3 倍!</text>
+
+              <!-- Step 2 -->
+              <rect x="160" y="12" width="144" height="206" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+              <rect x="168" y="18" width="128" height="22" rx="4" fill="#16a34a"/>
+              <text x="232" y="33" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Step 2 交替微搖取出</text>
+              <rect x="202" y="54" width="60" height="44" rx="4" fill="#1e293b"/>
+              <!-- rocking arrows -->
+              <text x="188" y="78" fill="#dc2626" font-size="13" font-weight="bold">↙</text>
+              <text x="268" y="78" fill="#2563eb" font-size="13" font-weight="bold">↘</text>
+              <rect x="172" y="116" width="120" height="10" fill="#16a34a"/>
+              <line x1="218" y1="98" x2="218" y2="122" stroke="#64748b" stroke-width="3"/>
+              <line x1="246" y1="98" x2="246" y2="122" stroke="#64748b" stroke-width="3"/>
+              <text x="232" y="148" fill="#15803d" font-size="10.2" font-weight="bold" text-anchor="middle">像拔牙一樣輪流搖!</text>
+              <text x="232" y="165" fill="#334155" font-size="9.5" text-anchor="middle">左手輕扶、右手烙鐵:</text>
+              <text x="232" y="181" fill="#334155" font-size="9.5" text-anchor="middle">加熱左腳微拉 ➔ 右腳微拉</text>
+              <text x="232" y="197" fill="#dc2626" font-size="9.5" font-weight="bold" text-anchor="middle">❌ 禁止未融化就硬拔!</text>
+
+              <!-- Step 3 -->
+              <rect x="312" y="12" width="140" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="320" y="18" width="124" height="22" rx="4" fill="#d97706"/>
+              <text x="382" y="33" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Step 3 吸錫清通孔</text>
+              <rect x="324" y="116" width="116" height="10" fill="#16a34a"/>
+              <!-- clear hole in green pcb -->
+              <rect x="364" y="115" width="8" height="12" fill="#fff"/>
+              <rect x="394" y="115" width="8" height="12" fill="#fff"/>
+              <!-- Solder sucker tube -->
+              <rect x="361" y="54" width="14" height="44" rx="2" fill="#3b82f6"/>
+              <polygon points="363,98 373,98 368,112" fill="#94a3b8"/>
+              <text x="382" y="148" fill="#b45309" font-size="10.2" font-weight="bold" text-anchor="middle">把雙孔吸到透光!</text>
+              <text x="382" y="165" fill="#334155" font-size="9.5" text-anchor="middle">烙鐵融錫 + 吸錫器喀擦!</text>
+              <text x="382" y="181" fill="#334155" font-size="9.5" text-anchor="middle">(或用吸錫銅編織帶吸淨)</text>
+              <text x="382" y="197" fill="#334155" font-size="9.5" text-anchor="middle">讓新電容能輕鬆直插下去</text>
+
+              <!-- Step 4 -->
+              <rect x="460" y="12" width="138" height="206" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+              <rect x="468" y="18" width="122" height="22" rx="4" fill="#dc2626"/>
+              <text x="529" y="33" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Step 4 安全禁忌</text>
+              <text x="529" y="66" fill="#dc2626" font-size="10.8" font-weight="bold" text-anchor="middle">⚠️ 三大毀板NG動作</text>
+              <text x="529" y="92" fill="#7f1d1d" font-size="9.6" text-anchor="middle">1. 未全融就拿尖嘴鉗死扯</text>
+              <text x="529" y="108" fill="#7f1d1d" font-size="9.6" text-anchor="middle">➔ 整片銅箔焊盤被撕破!</text>
+              <text x="529" y="132" fill="#7f1d1d" font-size="9.6" text-anchor="middle">2. 剛拆下立刻徒手抓兩腳</text>
+              <text x="529" y="148" fill="#7f1d1d" font-size="9.6" text-anchor="middle">➔ 高溫燙手起水泡! 先晾涼</text>
+              <text x="529" y="172" fill="#7f1d1d" font-size="9.6" text-anchor="middle">3. 新電容裝回去正負裝反</text>
+              <text x="529" y="188" fill="#dc2626" font-size="9.6" font-weight="bold" text-anchor="middle">➔ 送電 3 秒後原地爆漿!</text>
+            </svg>
+            <div style="margin-top:8px; font-size:12px; color:#14532d; line-height:1.5;">
+              • <strong>怎麼避免電表量不準？</strong> 拆下後如果腳上沾滿黑色助焊劑殘渣，先用酒精擦乾淨並等金屬腳涼透至室溫，再轉到電容檔 <code>┤├</code> 量測！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 17: 電阻 (Resistor) 有哪些種類？如何從外觀/色碼/貼片字/PCB代號一眼認出是電阻？
+DIAGRAMS.append({
+    "name": "fig17-resistor-types-and-id",
+    "width": 1280,
+    "height": 840,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 17｜看外觀認零件 ①：電阻 (Resistor) 有哪些種類？怎麼一眼認出它？</h1>
+          <p>看見電路板或控制箱裡的零件不再霧煞煞！學會看「PCB 字母代號 R」、色碼花生、黑塊貼片字 103 與大塊煞車電阻</p>
+        </div>
+        <span class="banner-tag">FIG. 17 電阻種類與辨識</span>
+      </div>
+      <div class="body-pad" style="padding:16px 22px; display:flex; flex-direction:column; gap:12px;">
+        <!-- Top ID Rules Banner -->
+        <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:10px 14px; display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; font-size:12px;">
+          <div style="background:#fff; border-radius:8px; padding:8px 10px; border:1px solid #bfdbfe;">
+            <strong style="color:#1d4ed8;">線索 ① 看電路板印字「R 開頭」</strong><br>
+            板子旁邊白字只要寫 <code>R1</code>、<code>R12</code>、<code>R105</code>，<strong>100% 是電阻 (Resistor)</strong>！電路圖常畫鋸齒線或小長方形。
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:8px 10px; border:1px solid #bfdbfe;">
+            <strong style="color:#1d4ed8;">線索 ② 看外觀「印數字／彩環」</strong><br>
+            有彩色環帶的小花生、黑色方塊印白字（如 <code>103</code>）、白色大瓷磚頭，而且<strong>完全沒有正負極之分</strong>！
+          </div>
+          <div style="background:#fff; border-radius:8px; padding:8px 10px; border:1px solid #bfdbfe;">
+            <strong style="color:#1d4ed8;">線索 ③ 拿三用電表 Ω 檔實測</strong><br>
+            兩棒量下去數字會<strong>「立刻停在一個固定歐姆值不動」</strong>（不會像電容一樣一直往上爬變成 <code>OL</code>）！
+          </div>
+        </div>
+
+        <!-- 5 Common Resistor Types -->
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+          <!-- Type 1: Color Code Film -->
+          <div style="background:#fff; border:2px solid #0284c7; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#0369a1;">1. 色碼薄膜電阻（傳統插孔最常見）</strong>
+            <svg viewBox="0 0 360 118" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <!-- Axial leads -->
+              <line x1="25" y1="45" x2="335" y2="45" stroke="#94a3b8" stroke-width="5"/>
+              <!-- Peanut body -->
+              <rect x="85" y="25" width="190" height="40" rx="14" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              <!-- Color bands: Brown, Black, Red, Gold -->
+              <rect x="115" y="25" width="14" height="40" fill="#78350f"/>
+              <rect x="148" y="25" width="14" height="40" fill="#0f172a"/>
+              <rect x="181" y="25" width="14" height="40" fill="#dc2626"/>
+              <rect x="232" y="25" width="12" height="40" fill="#eab308"/>
+              <!-- Labels -->
+              <text x="118" y="83" fill="#78350f" font-size="10.2" font-weight="bold" text-anchor="middle">棕(1)</text>
+              <text x="152" y="83" fill="#0f172a" font-size="10.2" font-weight="bold" text-anchor="middle">黑(0)</text>
+              <text x="195" y="83" fill="#dc2626" font-size="10.2" font-weight="bold" text-anchor="middle">紅(×100)</text>
+              <text x="244" y="83" fill="#a16207" font-size="10.2" font-weight="bold" text-anchor="middle">金(±5%)</text>
+              <text x="180" y="106" fill="#0369a1" font-size="11.5" font-weight="bold" text-anchor="middle">= 10 × 100 = 1,000 Ω (1kΩ)</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+              • <strong>米黃色</strong>為一般碳膜 (±5%)、<strong>淺藍色</strong>為精密金屬膜 (±1%)；看色環或直接用電表 <code>Ω</code> 檔量最快！
+            </div>
+          </div>
+
+          <!-- Type 2: SMD Chip Resistor -->
+          <div style="background:#fff; border:2px solid #0f172a; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#0f172a;">2. 貼片電阻 (SMD)｜黑色方塊印白字!</strong>
+            <svg viewBox="0 0 360 118" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <!-- SMD chip -->
+              <rect x="85" y="22" width="32" height="54" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+              <rect x="243" y="22" width="32" height="54" rx="3" fill="#cbd5e1" stroke="#64748b"/>
+              <rect x="115" y="22" width="130" height="54" fill="#0f172a"/>
+              <text x="180" y="57" fill="#fff" font-size="24" font-family="Consolas, monospace" font-weight="bold" text-anchor="middle">103</text>
+              <text x="180" y="94" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">前兩碼「10」＋ 後面加「3個0」= 10,000 Ω (10kΩ)</text>
+              <text x="180" y="110" fill="#475569" font-size="10" text-anchor="middle">⚠️ 若印「000」或「0」＝ 零歐姆跨接線 (當保險絲或跳線用!)</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+              • <strong>超關鍵認法：</strong>電路板上<strong>「黑色表面印有白色數字」</strong>是 SMD 電阻；沒印數字且偏土黃色的多半是電容！
+            </div>
+          </div>
+
+          <!-- Type 3: Cement Power Resistor -->
+          <div style="background:#fff; border:2px solid #d97706; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#b45309;">3. 水泥大瓦數電阻（白色長方磚）</strong>
+            <svg viewBox="0 0 360 118" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <line x1="25" y1="50" x2="335" y2="50" stroke="#94a3b8" stroke-width="5"/>
+              <rect x="75" y="20" width="210" height="60" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+              <text x="180" y="46" fill="#0f172a" font-size="14" font-family="Consolas, monospace" font-weight="bold" text-anchor="middle">10W 1KΩ J</text>
+              <text x="180" y="66" fill="#b45309" font-size="10.5" font-weight="bold" text-anchor="middle">耐高熱! 常用來幫大電容「溫柔放電」</text>
+              <text x="180" y="102" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">直覺特徵：白白方方像粉筆／小磚塊，體積越大耐瓦數越高</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+              • 常用於電源限流保護，也是維修人員必備的<strong>「高壓大電容安全放電神器」</strong>（建議自備 1k~10kΩ / 10W）！
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Brake Resistor + Trimmer + Cheat Table -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1.15fr; gap:12px;">
+          <!-- Type 4: Aluminum Brake Resistor -->
+          <div style="background:#fff; border:2px solid #eab308; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#a16207;">4. 鋁殼煞車電阻（機器側面金色散熱塊）</strong>
+            <svg viewBox="0 0 320 96" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="45" y="22" width="200" height="44" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <line x1="65" y1="28" x2="225" y2="28" stroke="#a16207" stroke-width="2"/>
+              <line x1="65" y1="60" x2="225" y2="60" stroke="#a16207" stroke-width="2"/>
+              <text x="145" y="49" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">100W 40Ω (鋁散熱殼)</text>
+              <line x1="245" y1="36" x2="295" y2="36" stroke="#dc2626" stroke-width="4"/>
+              <line x1="245" y1="54" x2="295" y2="54" stroke="#0f172a" stroke-width="4"/>
+              <text x="160" y="84" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">NSK / ABB 變頻器急煞時把多餘能量轉熱量散掉</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+              • <strong>壞掉怎麼看？</strong> 摸起來冰冷（急停卻報過壓警訊），用 <code>Ω</code> 檔量顯示 <code>OL</code> 就代表裡面電熱絲燒斷！
+            </div>
+          </div>
+
+          <!-- Type 5: Potentiometer / Trimmer -->
+          <div style="background:#fff; border:2px solid #16a34a; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#15803d;">5. 可變電阻 / 微調 (VR / Trimmer)</strong>
+            <svg viewBox="0 0 320 96" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="65" y="18" width="68" height="58" rx="6" fill="#2563eb"/>
+              <circle cx="99" cy="46" r="18" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+              <line x1="87" y1="46" x2="111" y2="46" stroke="#475569" stroke-width="4"/>
+              <line x1="99" y1="34" x2="99" y2="58" stroke="#475569" stroke-width="4"/>
+              <text x="225" y="38" fill="#15803d" font-size="11.5" font-weight="bold" text-anchor="middle">上面有十字起子調校槽</text>
+              <text x="225" y="56" fill="#334155" font-size="10.5" text-anchor="middle">常見 3 隻腳，轉動可改變歐姆值</text>
+              <text x="225" y="74" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">⚠️ 別亂拿鐵起子亂轉原廠校正VR!</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155; line-height:1.45;">
+              • 例如電源上的 <code>V.ADJ</code> 旋鈕（微調 24.0V↔24.5V）或面板調速旋鈕，裡面就是一顆可變電阻！
+            </div>
+          </div>
+
+          <!-- Quick Color Code Mnemonic -->
+          <div style="background:#1e293b; color:#fff; border-radius:10px; padding:10px 14px; font-size:11.8px; line-height:1.55;">
+            <strong style="color:#fde047;">🎨 色碼與代號 10 秒速記表（初學者夠用版）：</strong><br>
+            • <strong>四環色碼數字口訣：</strong><code>黑0 棕1 紅2 橙3 黃4 綠5 藍6 紫7 灰8 白9</code>（第3條是「後面加幾個 0」，例如 <code>黃-紫-紅</code> ＝ 47 加 2 個 0 ＝ <strong>4.7kΩ</strong>）。<br>
+            • <strong>常見歐姆單位換算：</strong><code>1,000 Ω ＝ 1 kΩ</code>；<code>1,000 kΩ ＝ 1 MΩ</code>。<br>
+            • <strong>現場速認口訣：</strong>板上印 <strong>R</strong>、黑色貼片印數字、彩色環帶花生、白瓷大磚塊 ➔ <strong>通通都是電阻！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 18: 電容 (Capacitor) 有哪些種類？如何跟電阻區分 & 各類正負極怎麼認？
+DIAGRAMS.append({
+    "name": "fig18-capacitor-types-and-id",
+    "width": 1280,
+    "height": 840,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 18｜看外觀認零件 ②：電容 (Capacitor) 有哪些種類？怎麼一眼分辨「電容 vs 電阻」？</h1>
+          <p>學會「PCB 字母 C」、「鋁罐白條負極 (-) vs 黃豆鉭電容棕色正極 (+)」、「咖啡色無印字貼片」，以及用三用電表盲測分辨電容/電阻！</p>
+        </div>
+        <span class="banner-tag">FIG. 18 電容種類與辨識</span>
+      </div>
+      <div class="body-pad" style="padding:16px 22px; display:flex; flex-direction:column; gap:12px;">
+        <!-- Top Bar: How to Tell Capacitor vs Resistor Apart -->
+        <div style="background:#fdf2f8; border:2px solid #db2777; border-radius:12px; padding:10px 14px;">
+          <strong style="font-size:14px; color:#be185d;">🔍 初學者必學：桌上混著一顆零件或電路板上密密麻麻，怎麼 3 秒判斷是「電容」還是「電阻」？</strong>
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-top:6px; font-size:11.5px;">
+            <div style="background:#fff; border-radius:8px; padding:7px 9px; border:1px solid #fbcfe8;">
+              <strong style="color:#be185d;">① 看 PCB 板印字</strong><br>
+              寫 <strong><code>C</code></strong>（如 C1, C102）＝ <strong>電容</strong>！<br>
+              寫 <strong><code>R</code></strong>（如 R1, R12）＝ 電阻！
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:7px 9px; border:1px solid #fbcfe8;">
+              <strong style="color:#be185d;">② 看超小貼片顏色與字</strong><br>
+              <strong>咖啡／土黃且「完全沒印字」</strong> ＝ 貼片電容 (MLCC)！<br>
+              黑色有印白字 ＝ 電阻！
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:7px 9px; border:1px solid #fbcfe8;">
+              <strong style="color:#be185d;">③ 看極性與外型</strong><br>
+              站立圓鋁罐／側邊有 <code>-</code> 白紋、方盒子印 <code>μF / V</code> ＝ <strong>電容</strong>；電阻永遠不分正負極！
+            </div>
+            <div style="background:#fff; border-radius:8px; padding:7px 9px; border:1px solid #fbcfe8;">
+              <strong style="color:#be185d;">④ 沒標示用 Ω 檔盲測</strong><br>
+              兩棒碰上去數字<strong>「一直往上跳最後變 OL」</strong>＝ <strong>電容正在充電！</strong>（電阻則數字死死不動）。
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Capacitor Types in 3x2 Grid -->
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+          <!-- Type 1: Electrolytic -->
+          <div style="background:#fff; border:2px solid #0f172a; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#0f172a;">1. 鋁質電解電容（COSEL 電源最常老化爆漿!）</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="65" y="16" width="84" height="60" rx="6" fill="#1e293b"/>
+              <rect x="128" y="16" width="15" height="60" fill="#e2e8f0"/>
+              <text x="135" y="42" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">-</text>
+              <text x="135" y="58" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">-</text>
+              <text x="96" y="42" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">470μF</text>
+              <text x="96" y="58" fill="#38bdf8" font-size="10.5" text-anchor="middle">35V</text>
+              <line x1="84" y1="76" x2="84" y2="104" stroke="#64748b" stroke-width="4"/>
+              <line x1="134" y1="76" x2="134" y2="95" stroke="#64748b" stroke-width="4"/>
+              <text x="246" y="34" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">⚠️ 有正負極! 不可裝反</text>
+              <text x="246" y="54" fill="#0f172a" font-size="10.5" text-anchor="middle">• 側面白色豎條 ＝ 負極 (-)</text>
+              <text x="246" y="72" fill="#0f172a" font-size="10.5" text-anchor="middle">• 頂端「K / 十字刻痕」鼓起</text>
+              <text x="246" y="88" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">  ＝ 裡面乾裂爆漿壞掉了!</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">容量最大 (<code>10~4700μF</code>)、怕高溫（箱內熱 10℃ 壽命減半）。</div>
+          </div>
+
+          <!-- Type 2: Solid Polymer -->
+          <div style="background:#fff; border:2px solid #2563eb; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#1d4ed8;">2. 固態鋁電容（銀色亮罐、長壽防爆）</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <circle cx="95" cy="52" r="32" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <path d="M 95 20 A 32 32 0 0 1 95 84 Z" fill="#2563eb"/>
+              <text x="110" y="57" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">-</text>
+              <text x="80" y="57" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">+</text>
+              <text x="242" y="36" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">俯視頂部「塗色半圓」＝負極 (-)</text>
+              <text x="242" y="56" fill="#334155" font-size="10.5" text-anchor="middle">裡面不用液態電解水改用高分子，</text>
+              <text x="242" y="74" fill="#334155" font-size="10.5" text-anchor="middle">耐高溫且不會流出腐蝕液爆漿！</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">常用於伺服驅動器或工業主機板高頻濾波穩壓。</div>
+          </div>
+
+          <!-- Type 3: MLCC -->
+          <div style="background:#fff; border:2px solid #b45309; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#b45309;">3. 貼片陶瓷電容 (MLCC)｜咖啡無字小磚!</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="42" y="28" width="22" height="44" fill="#cbd5e1" stroke="#64748b"/>
+              <rect x="136" y="28" width="22" height="44" fill="#cbd5e1" stroke="#64748b"/>
+              <rect x="64" y="28" width="72" height="44" fill="#b45309"/>
+              <text x="100" y="54" fill="#fde68a" font-size="10" text-anchor="middle">(沒印字!)</text>
+              <text x="252" y="36" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">無正負極！怎麼認？</text>
+              <text x="252" y="56" fill="#334155" font-size="10.5" text-anchor="middle">• 咖啡色／米黃色且表面沒寫字</text>
+              <text x="252" y="74" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">• 若龜裂容易造成電源短路!</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">數量最多，緊貼晶片旁吃掉高頻突波（注意折彎板子會碎裂！）。</div>
+          </div>
+
+          <!-- Type 4: Film / X2 Safety Cap -->
+          <div style="background:#fff; border:2px solid #ca8a04; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#a16207;">4. 薄膜 / 安規方盒電容 (馬達進相／抗干擾)</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="36" y="18" width="108" height="62" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <text x="90" y="44" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">0.47μF X2</text>
+              <text x="90" y="62" fill="#78350f" font-size="10.5" font-weight="bold" text-anchor="middle">275V∿ AC</text>
+              <line x1="60" y1="80" x2="60" y2="104" stroke="#64748b" stroke-width="4"/>
+              <line x1="120" y1="80" x2="120" y2="104" stroke="#64748b" stroke-width="4"/>
+              <text x="248" y="38" fill="#a16207" font-size="11" font-weight="bold" text-anchor="middle">沒有正負極！兩腳隨便接</text>
+              <text x="248" y="58" fill="#334155" font-size="10.5" text-anchor="middle">常見黃色/藍色/黑色塑膠方盒</text>
+              <text x="248" y="76" fill="#334155" font-size="10.5" text-anchor="middle">東方單相馬達「助跑電容」就是它!</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">耐交流高壓、自癒能力強，久用容量下降會讓馬達嗡嗡叫轉不動。</div>
+          </div>
+
+          <!-- Type 5: Ceramic Disc -->
+          <div style="background:#fff; border:2px solid #ea580c; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#c2410c;">5. 陶瓷圓片電容（小豆豆，無極性）</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <circle cx="88" cy="48" r="28" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+              <text x="88" y="53" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">104</text>
+              <line x1="74" y1="74" x2="74" y2="104" stroke="#64748b" stroke-width="3.5"/>
+              <line x1="102" y1="74" x2="102" y2="104" stroke="#64748b" stroke-width="3.5"/>
+              <text x="235" y="34" fill="#c2410c" font-size="11" font-weight="bold" text-anchor="middle">數字算法 (單位是 pF 皮法):</text>
+              <text x="235" y="54" fill="#334155" font-size="10.5" text-anchor="middle">104 = 10 × 10⁴ pF</text>
+              <text x="235" y="72" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">= 100 nF = 0.1 μF</text>
+              <text x="235" y="90" fill="#475569" font-size="10" text-anchor="middle">(藍色圓豆通常為高壓 Y 安規電容)</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">容量很小 (<code>pF~0.1μF</code>)，專門濾除高頻雜訊、保護開關接點。</div>
+          </div>
+
+          <!-- Type 6: Tantalum -->
+          <div style="background:#fff; border:2px solid #dc2626; border-radius:10px; padding:10px 12px;">
+            <strong style="font-size:13.5px; color:#dc2626;">6. 鉭質電容（⚠️ 條紋反而是正極 +！）</strong>
+            <svg viewBox="0 0 360 112" width="100%" style="background:#f8fafc; border-radius:6px; margin:6px 0; display:block;">
+              <rect x="48" y="26" width="96" height="46" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <rect x="48" y="26" width="18" height="46" fill="#92400e"/>
+              <text x="57" y="54" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+              <text x="104" y="53" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">106 A</text>
+              <text x="250" y="34" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">🚨 超級陷阱！別和鋁電容搞混</text>
+              <text x="250" y="54" fill="#7f1d1d" font-size="10.5" text-anchor="middle">黃色小磚畫「棕線」那頭是 正極(+)</text>
+              <text x="250" y="72" fill="#7f1d1d" font-size="10.5" text-anchor="middle">(鋁圓筒白線反而是負極!)</text>
+              <text x="250" y="90" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">接反耐壓不過瞬間冒火燃燒!</text>
+            </svg>
+            <div style="font-size:11.5px; color:#334155;">小巧耐溫穩定，但超怕過壓與接反，看到黃色帶深棕橫線一定要認清是 <code>+</code>！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
 
 def render_all():
     for d in DIAGRAMS:
