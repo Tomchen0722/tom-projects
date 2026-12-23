@@ -2080,6 +2080,856 @@ DIAGRAMS.append({
     """
 })
 
+# Fig 20: Oriental Motor 東方馬達（電動滑台／αSTEP AZ 減速機馬達組）機械結構剖面與調校圖
+DIAGRAMS.append({
+    "name": "fig20-mech-oriental",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 20｜東方馬達 (Oriental Motor) 機械結構剖面：AZ 馬達＋減速機＋螺桿滑台＆同心度調校</h1>
+          <p>看懂馬達後端「免電池 ABZO 機械記憶齒輪盒」、24V 電磁煞車、行星減速箱到聯軸器對心（＜0.03mm）與滑台組裝調校細節</p>
+        </div>
+        <span class="banner-tag">FIG. 20 東方馬達構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <!-- Large Cross-Section Diagram -->
+        <div style="background:#f8fafc; border:2px solid #0284c7; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 285" width="100%" style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; display:block;">
+            <!-- ABZO Mechanical Encoder -->
+            <rect x="24" y="88" width="84" height="106" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="54" cy="126" r="14" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+            <circle cx="76" cy="154" r="18" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <text x="66" y="185" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle">ABZO 齒輪</text>
+
+            <!-- 24V Brake -->
+            <rect x="112" y="82" width="66" height="118" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+            <line x1="126" y1="88" x2="126" y2="194" stroke="#fca5a5" stroke-width="4"/>
+            <text x="145" y="146" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">24V煞車</text>
+
+            <!-- Motor Body -->
+            <rect x="182" y="72" width="146" height="138" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <rect x="200" y="92" width="110" height="32" rx="4" fill="#d97706"/>
+            <rect x="200" y="158" width="110" height="32" rx="4" fill="#d97706"/>
+            <rect x="208" y="128" width="96" height="26" fill="#94a3b8"/>
+            <text x="255" y="145" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">轉子 &amp; 銅線定子</text>
+
+            <!-- Planetary Gearbox -->
+            <rect x="332" y="80" width="106" height="122" rx="6" fill="#334155" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="385" cy="116" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <circle cx="385" cy="164" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <text x="385" y="145" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">行星減速機</text>
+
+            <!-- Jaw Coupling -->
+            <line x1="438" y1="141" x2="478" y2="141" stroke="#64748b" stroke-width="14"/>
+            <rect x="478" y="110" width="66" height="62" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+            <rect x="504" y="112" width="14" height="58" fill="#ef4444"/>
+            <text x="511" y="192" fill="#dc2626" font-size="10.8" font-weight="bold" text-anchor="middle">梅花彈性墊</text>
+
+            <!-- Fixed Bearing Block & Ball Screw & Slider -->
+            <rect x="562" y="96" width="38" height="90" rx="4" fill="#475569"/>
+            <line x1="544" y1="141" x2="1085" y2="141" stroke="#64748b" stroke-width="16"/>
+            <line x1="608" y1="141" x2="1065" y2="141" stroke="#94a3b8" stroke-width="8" stroke-dasharray="10,6"/>
+            <!-- Stage Base & Carriage -->
+            <rect x="556" y="212" width="560" height="24" rx="4" fill="#334155"/>
+            <text x="836" y="229" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">鋁合金滑台底座 (鎖機台時須對角交叉壓緊基準面!)</text>
+            <rect x="745" y="102" width="145" height="78" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+            <text x="817" y="145" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">移動滑座 (螺帽)</text>
+            <!-- End Support Bearing & Sensor -->
+            <rect x="1080" y="96" width="36" height="90" rx="4" fill="#475569"/>
+            <rect x="615" y="184" width="28" height="24" rx="3" fill="#eab308" stroke="#ca8a04"/>
+            <rect x="1020" y="184" width="28" height="24" rx="3" fill="#eab308" stroke="#ca8a04"/>
+            <rect x="795" y="182" width="44" height="12" fill="#0f172a"/>
+
+            <!-- Dial Indicator Probe touching coupling! -->
+            <rect x="492" y="20" width="38" height="38" rx="19" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="511" y="44" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">千分錶</text>
+            <line x1="511" y1="58" x2="511" y2="108" stroke="#dc2626" stroke-width="2.5"/>
+            <polygon points="507,104 515,104 511,110" fill="#dc2626"/>
+
+            <!-- Callout Circles 1 to 8 -->
+            <circle cx="66" cy="54" r="14" fill="#0284c7"/><text x="66" y="59" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">①</text>
+            <line x1="66" y1="68" x2="66" y2="88" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="66" y="34" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">免電池記憶器</text>
+
+            <circle cx="145" cy="54" r="14" fill="#dc2626"/><text x="145" y="59" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">②</text>
+            <line x1="145" y1="68" x2="145" y2="82" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="145" y="34" fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle">24V 電磁煞車</text>
+
+            <circle cx="255" cy="46" r="14" fill="#1e293b"/><text x="255" y="51" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">③</text>
+            <line x1="255" y1="60" x2="255" y2="72" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="255" y="26" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">馬達定轉子線圈</text>
+
+            <circle cx="385" cy="52" r="14" fill="#0284c7"/><text x="385" y="57" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">④</text>
+            <line x1="385" y1="66" x2="385" y2="80" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="385" y="32" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">行星齒輪減速箱</text>
+
+            <circle cx="578" cy="54" r="14" fill="#dc2626"/><text x="578" y="59" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">⑤</text>
+            <line x1="578" y1="68" x2="540" y2="112" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="618" y="34" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">撓性聯軸器對心點</text>
+
+            <circle cx="817" cy="64" r="14" fill="#0369a1"/><text x="817" y="69" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">⑥</text>
+            <line x1="817" y1="78" x2="817" y2="102" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="817" y="44" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">滑座與內部滾珠螺帽</text>
+
+            <circle cx="965" cy="64" r="14" fill="#475569"/><text x="965" y="69" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">⑦</text>
+            <line x1="965" y1="78" x2="965" y2="136" stroke="#475569" stroke-width="1.5"/>
+            <text x="965" y="44" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">螺桿＆兩端軸承座</text>
+
+            <circle cx="1034" cy="258" r="14" fill="#ca8a04"/><text x="1034" y="263" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">⑧</text>
+            <line x1="1034" y1="244" x2="1034" y2="208" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="935" y="263" fill="#a16207" font-size="11" font-weight="bold" text-anchor="end">原點 / 極限光電感測器與擋片</text>
+          </svg>
+        </div>
+
+        <!-- Bottom 2 Columns: Part Breakdown vs Calibration SOP -->
+        <div style="display:grid; grid-template-columns: 1.08fr 0.92fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 每個零件在做什麼？（編號 ①～⑧ 白話拆解）</strong><br>
+            • <strong>① ABZO 純機械齒輪計數器</strong>：靠小齒輪咬住轉幾圈，<strong>完全免電池</strong>！拔插頭也不忘位置。<br>
+            • <strong>② 24V 電磁煞車</strong>：平常沒電靠彈簧夾緊鐵軸；送進足額 24V 才會打開手煞車放行。<br>
+            • <strong>③ 定／轉子線圈 ＋ ④ 行星減速機</strong>：把馬達轉速變慢、扭力放大（如 10 倍力量去推重滑台）。<br>
+            • <strong>⑤ 爪型撓性聯軸器</strong>：中間夾著紅色塑膠「梅花墊」吸收震動與微誤差，若歪過頭梅花墊會粉碎掉黑屑！<br>
+            • <strong>⑥ 滾珠螺帽與滑座 ＋ ⑦ 兩端支撐軸承</strong>：螺桿一頭固定死防前後竄動，另一頭預留微量熱脹空間。<br>
+            • <strong>⑧ 原點 / 極限感測擋片</strong>：滑座鐵片插進 U 型光電槽遮光時，告訴電腦「到終點請煞車」。
+          </div>
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#15803d;">🛠️ 現場精度拆裝＆調校 SOP（數據公差必看！）</strong><br>
+            1. <strong>聯軸器偏心千分錶調校</strong>：先把馬達底座螺絲「微鬆八分緊」，磁座吸在機台、千分錶 (Dial Indicator) 針頭頂住聯軸器外圓，手轉一圈看跳動<strong>必須 ＜ 0.03 mm（半張影印紙厚）</strong>！對準後對角線分兩次鎖緊螺絲。<br>
+            2. <strong>煞車檢查與手動微調</strong>：接線前先量煞車端有 <code>23.8V+</code> 才轉軸；垂直軸改動原點須先重設 <code>ABZO Preset</code> 歸零點。<br>
+            3. <strong>減速機背隙與增益調校</strong>：用支援面板或軟體 (MEXE02) 微調電子阻尼與剛性 <code>GAIN</code>；若有高頻鳴叫代表增益過大往下調 1~2 格！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 21: NSK 日本精工（雙線軌＋滾珠螺桿＋Megatorque D.D. 馬達）機械剖面與平行度調校圖
+DIAGRAMS.append({
+    "name": "fig21-mech-nsk",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 21｜NSK 日本精工機械結構剖面：雙線軌＋滾珠螺桿＆D.D. 直驅轉盤平行鎖附調校</h1>
+          <p>看懂固定側雙軸承、預壓鋼珠螺帽、K1 自潤油封與 D.D. 轉盤內部編碼器；學會「主副軌平行度千分錶調校 (＜0.02mm)」與假軸換滑塊</p>
+        </div>
+        <span class="banner-tag">FIG. 21 NSK 機構與調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <!-- Top: Linear Guide + Ball Screw Cross Section + D.D. Motor -->
+        <div style="display:grid; grid-template-columns: 1.35fr 0.85fr; gap:14px;">
+          <!-- Left SVG: Master/Slave Rail + Ball Screw -->
+          <div style="background:#f8fafc; border:2px solid #2563eb; border-radius:12px; padding:10px 12px;">
+            <strong style="font-size:13px; color:#1d4ed8;">左側構造：NSK 線性滑軌（主軌＋副軌）＆ 滾珠螺桿（固定端＋支撐端）</strong>
+            <svg viewBox="0 0 670 250" width="100%" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; margin-top:6px; display:block;">
+              <!-- Machined Datum Step -->
+              <rect x="20" y="34" width="620" height="22" fill="#cbd5e1" stroke="#64748b"/>
+              <text x="330" y="49" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">基準靠肩牆面 (Datum Edge) ➔ 先把「① 主軌 (老大)」緊貼這面從中間向兩邊鎖緊!</text>
+              <!-- Master Rail -->
+              <rect x="40" y="56" width="580" height="22" fill="#334155"/>
+              <rect x="220" y="48" width="105" height="36" rx="4" fill="#0284c7"/>
+              <text x="272" y="70" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">主滑塊+K1油封</text>
+
+              <!-- Ball Screw in middle -->
+              <rect x="45" y="102" width="48" height="44" rx="4" fill="#dc2626"/>
+              <text x="69" y="128" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">固定軸承</text>
+              <line x1="93" y1="124" x2="575" y2="124" stroke="#64748b" stroke-width="14"/>
+              <rect x="235" y="102" width="82" height="44" rx="6" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <text x="276" y="128" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">預壓鋼珠螺帽</text>
+              <rect x="575" y="104" width="42" height="40" rx="4" fill="#475569"/>
+              <text x="596" y="128" fill="#fff" font-size="10" text-anchor="middle">支撐座</text>
+
+              <!-- Slave Rail at bottom with Dial Indicator -->
+              <rect x="40" y="176" width="580" height="22" fill="#334155"/>
+              <rect x="220" y="168" width="105" height="36" rx="4" fill="#2563eb"/>
+              <text x="272" y="190" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">副滑塊 (② 跟班)</text>
+
+              <!-- Bridge with Dial Indicator checking parallel! -->
+              <line x1="272" y1="84" x2="272" y2="168" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5"/>
+              <rect x="345" y="156" width="155" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+              <text x="422" y="172" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">千分錶沿線跑全程 ＜ 0.02mm</text>
+
+              <!-- Dummy shaft callout -->
+              <rect x="42" y="210" width="578" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+              <text x="331" y="229" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">⚠️ 拆裝鐵則：滑塊抽出軌道前一定要先頂入「白色塑膠假軸 (Dummy Shaft)」防止鋼珠散落一地！</text>
+
+              <!-- Numbers 1-4 -->
+              <circle cx="140" cy="67" r="11" fill="#fde047"/><text x="140" y="71" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">①</text>
+              <circle cx="195" cy="124" r="11" fill="#fde047"/><text x="195" y="128" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">②</text>
+              <circle cx="69" cy="160" r="11" fill="#dc2626"/><text x="69" y="164" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">③</text>
+              <circle cx="140" cy="187" r="11" fill="#fde047"/><text x="140" y="191" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">④</text>
+            </svg>
+          </div>
+
+          <!-- Right SVG: D.D. Motor Cutaway -->
+          <div style="background:#f8fafc; border:2px solid #0284c7; border-radius:12px; padding:10px 12px;">
+            <strong style="font-size:13px; color:#0369a1;">右側構造：Megatorque D.D. 直驅轉盤剖面</strong>
+            <svg viewBox="0 0 420 250" width="100%" style="background:#fff; border:1px solid #bae6fd; border-radius:8px; margin-top:6px; display:block;">
+              <!-- Base & Cross Roller Bearing -->
+              <rect x="30" y="170" width="360" height="32" rx="4" fill="#334155"/>
+              <text x="210" y="190" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">基座安裝面 (平坦度必須 ＜ 0.02mm!)</text>
+              <!-- Outer Stator & Inner Rotor -->
+              <rect x="46" y="72" width="54" height="98" fill="#d97706" stroke="#b45309"/>
+              <rect x="320" y="72" width="54" height="98" fill="#d97706" stroke="#b45309"/>
+              <rect x="106" y="54" width="208" height="116" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+              <text x="210" y="102" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">⑤ 高扭力直驅轉子大盤</text>
+              <text x="210" y="122" fill="#e0f2fe" font-size="10.5" text-anchor="middle">零減速箱・零齒輪背隙!</text>
+              <!-- Encoder disk inside -->
+              <rect x="145" y="136" width="130" height="24" rx="4" fill="#0f172a" stroke="#4ade80"/>
+              <text x="210" y="152" fill="#4ade80" font-size="10.5" font-weight="bold" text-anchor="middle">⑥ 圓盤光/磁編碼尺</text>
+              <!-- Cross bolt diagram at bottom -->
+              <rect x="30" y="210" width="360" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+              <text x="210" y="229" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">🔧 鎖轉盤螺絲：星形對角分 3 段扭力逐步鎖緊，禁止單側鎖死!</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bottom: Part Descriptions + Precision Calibration -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大關鍵零件拆解說明</strong><br>
+            • <strong>① 主軌 ＋ K1 自潤油封</strong>：線軌有基準面那條當主軌；端蓋黑塊是 <code>K1</code> 含油樹脂，滑過就自動幫鋼珠擦一層薄油膜。<br>
+            • <strong>② 預壓滾珠螺帽與迴流管</strong>：內部塞入稍微大千分之幾毫米的鋼珠撐緊消除空轉；外掛鐵管讓鋼珠走到頭繞回循環。<br>
+            • <strong>③ 固定端角接觸雙軸承座</strong>：兩顆斜向對頂的軸承鎖死螺桿不准前後滑動；對面「支撐座」單純扶著防晃並留熱脹空間。<br>
+            • <strong>④ 副軌（跟班滑軌）</strong> ＋ <strong>⑤ D.D. 無齒輪轉子</strong> ＋ <strong>⑥ 圓盤編碼尺</strong>（一圈切數十萬格超高解析定位）。
+          </div>
+          <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#1d4ed8;">🛠️ 現場精度調校 SOP（避免夾死與扭曲）</strong><br>
+            1. <strong>雙滑軌平行度調校</strong>：主軌緊貼機座靠肩牆面「從中間往兩頭交錯鎖緊」；把千分錶架在主滑塊上、測針頂住副軌側面滑行全長，敲正副軌使跳動 <strong>＜ 0.01~0.02 mm</strong> 後再鎖緊！<br>
+            2. <strong>螺桿與軌道同軸度調校</strong>：放鬆固定座螺絲，把滑座移到「最靠近固定座」鎖固定座、移到「最遠端」鎖支撐座，避免遠端歪斜咬死。<br>
+            3. <strong>嚴禁混油 ＋ 定期全行程潤滑</strong>：補黃油前先確認舊油顏色與稠化劑（不可混牌）；設定下班前全行程來回 3 趟防紅粉磨耗！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 22: TOYO NANO 東佑達奈米（氣浮空氣軸承平台）機械剖面與氣壓/光學尺調校圖
+DIAGRAMS.append({
+    "name": "fig22-mech-toyo",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 22｜TOYO NANO（東佑達奈米）機械構造剖面：5μm 空氣軸承氣浮平台與調校</h1>
+          <p>透視多孔質石墨塊如何吹出 5 微米空氣墊、無鐵芯線性馬達驅動、三段淨氣濾芯，以及光學尺讀頭間隙 (0.8~1.0mm) 調校</p>
+        </div>
+        <span class="banner-tag">FIG. 22 東佑達氣浮構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #0d9488; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #99f6e4; border-radius:8px; display:block;">
+            <!-- Left: CDA 3-Stage Filter & Pressure Switch -->
+            <rect x="20" y="60" width="175" height="165" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <text x="107" y="82" fill="#0f766e" font-size="11.5" font-weight="bold" text-anchor="middle">① 三段氣源淨化＋壓力開關</text>
+            <rect x="36" y="96" width="38" height="65" rx="4" fill="#cbd5e1" stroke="#475569"/><text x="55" y="132" fill="#0f172a" font-size="9.5" text-anchor="middle">除水</text>
+            <rect x="86" y="96" width="38" height="65" rx="4" fill="#bae6fd" stroke="#0284c7"/><text x="105" y="132" fill="#0f172a" font-size="9.5" text-anchor="middle">0.01μ</text>
+            <rect x="136" y="96" width="38" height="65" rx="4" fill="#e2e8f0" stroke="#334155"/><text x="155" y="132" fill="#0f172a" font-size="9.5" text-anchor="middle">除味</text>
+            <rect x="36" y="176" width="138" height="36" rx="6" fill="#0f172a"/>
+            <text x="105" y="198" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">調壓穩在 0.50 MPa</text>
+            <!-- Air pipe to carriage -->
+            <path d="M 195 140 L 290 140 L 290 95 L 355 95" fill="none" stroke="#38bdf8" stroke-width="5"/>
+            <text x="205" y="128" fill="#0284c7" font-size="10.2" font-weight="bold">乾燥潔淨氣 (CDA)</text>
+
+            <!-- Granite Base -->
+            <rect x="260" y="195" width="530" height="58" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+            <text x="525" y="230" fill="#e2e8f0" font-size="12.5" font-weight="bold" text-anchor="middle">② 精密研磨花崗岩基座 (平直度達 1μm，禁止刮傷!)</text>
+
+            <!-- 5um Air Gap Glow -->
+            <rect x="355" y="180" width="380" height="14" fill="#bae6fd"/>
+            <text x="545" y="191" fill="#0369a1" font-size="10.2" font-weight="bold" text-anchor="middle">④ 5 微米空氣浮動層 (Air Gap — 絕不能沒氣硬推!)</text>
+
+            <!-- Porous Graphite Pads -->
+            <rect x="375" y="156" width="120" height="24" rx="2" fill="#0f172a"/>
+            <text x="435" y="172" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">③ 多孔石墨墊</text>
+            <rect x="590" y="156" width="120" height="24" rx="2" fill="#0f172a"/>
+            <text x="650" y="172" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">③ 多孔石墨墊</text>
+
+            <!-- Stage Top Table -->
+            <rect x="345" y="82" width="400" height="74" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+            <text x="545" y="114" fill="#fff" font-size="13.5" font-weight="bold" text-anchor="middle">氣浮滑動載台 (完全零接觸浮在空中!)</text>
+            <!-- Coreless Linear Motor Coil -->
+            <rect x="450" y="126" width="190" height="24" rx="4" fill="#d97706"/>
+            <text x="545" y="142" fill="#fff" font-size="10.8" font-weight="bold" text-anchor="middle">⑤ 無鐵芯線性馬達動子線圈 (無吸力)</text>
+
+            <!-- Glass Linear Scale & Readhead -->
+            <rect x="815" y="68" width="335" height="184" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="982" y="92" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">⑥ 玻璃光學尺條與讀頭調校特寫</text>
+            <rect x="845" y="114" width="275" height="16" fill="#bfdbfe" stroke="#3b82f6"/>
+            <text x="982" y="126" fill="#1e3a8a" font-size="10" font-weight="bold" text-anchor="middle">透明玻璃刻度尺條 (用純無水酒精擦拭)</text>
+            <!-- Spacer Gap 0.8~1.0mm -->
+            <text x="982" y="146" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">↕ 厚薄規調精確間隙 0.8 ~ 1.0 mm</text>
+            <rect x="920" y="154" width="125" height="44" rx="5" fill="#1e293b"/>
+            <circle cx="945" cy="176" r="8" fill="#4ade80"/>
+            <text x="992" y="180" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">讀頭 (亮綠燈)</text>
+            <text x="982" y="222" fill="#334155" font-size="10.5" text-anchor="middle">紅燈/閃燈 ＝ 歪斜角度過大或沾到油氣霧</text>
+            <text x="982" y="238" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">微調讀頭偏擺螺絲直到底亮穩綠燈!</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大零件白話詳解</strong><br>
+            • <strong>① 三段淨氣與壓力開關</strong>：氣壓只要掉下 <code>0.45 MPa</code> 立刻切斷馬達電源，保護石頭不刮傷。<br>
+            • <strong>② 花崗岩基座</strong>：天然石材熱脹冷縮極小，磨成奈米級平面軌道。<br>
+            • <strong>③ 多孔質石墨塊 ＋ ④ 5μm 氣膜</strong>：空氣透過石墨無數微細小孔均勻噴出，托起整個平台 zero 接觸。<br>
+            • <strong>⑤ 無鐵芯線性馬達</strong>：線圈裡面不放鐵芯，移動時完全沒有磁鐵吸附頓挫感，速度超平滑。<br>
+            • <strong>⑥ 玻璃光學尺＋讀頭</strong>：像奈米級條碼掃描器，每一奈米位移都能回報給控制器。
+          </div>
+          <div style="background:#f0fdfa; border:2px solid #0d9488; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f766e;">🛠️ 氣浮平台精準調校 SOP</strong><br>
+            1. <strong>氣壓調校</strong>：先開進氣閥把調壓閥鎖在原廠指定 <strong>0.50 MPa</strong>；手輕推滑台應像冰塊一樣「吹口氣就飄走」。若某邊感覺偏沉，代表該石墨塊氣孔堵住或分流閥沒平衡！<br>
+            2. <strong>光學尺讀頭調校</strong>：塞入塑膠專用「<code>0.8~1.0 mm</code> 厚薄規墊片」決定上下高度，推拉全長確認讀頭 LED <strong>全程綠燈不閃橘／紅</strong>（進階可用示波器看兩組訊號呈正圓 <code>Lissajous</code> 圖）。<br>
+            3. <strong>伺服剛性調校</strong>：因氣浮零摩擦力，增益 (Gain) 調太高會在原地「高頻自激蜂鳴」，微調速度環與濾波器讓停位誤差收斂在 <code>±1 count</code>。
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 23: SURUGA SEIKI 駿河精機（交叉滾柱光學微調滑台）機械剖面與滾輪架/預壓調校圖
+DIAGRAMS.append({
+    "name": "fig23-mech-suruga",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 23｜駿河精機 (SURUGA SEIKI) 機械構造：交叉滾柱導軌、預壓螺絲與 Cage Creep 調校</h1>
+          <p>解構微型光學滑台的「90° 交錯滾柱」、消除空轉的拉簧、側面預壓止付螺絲，以及經典故障「滾輪架歪斜頂死」歸位調校手順</p>
+        </div>
+        <span class="banner-tag">FIG. 23 駿河精機構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #7c3aed; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #ddd6fe; border-radius:8px; display:block;">
+            <!-- Left: Top Stage Cross Section View (End-On Crossed Rollers) -->
+            <rect x="24" y="24" width="380" height="232" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="214" y="48" fill="#6d28d9" font-size="12" font-weight="bold" text-anchor="middle">正視剖面：交叉滾柱 (Crossed Rollers) 與預壓調校</text>
+            <!-- Fixed Base U-shape -->
+            <polygon points="65,120 115,120 115,195 315,195 315,120 365,120 365,230 65,230" fill="#334155"/>
+            <text x="215" y="218" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">① 固定底座 V 型精密磨削槽</text>
+            <!-- Moving Table inside -->
+            <rect x="135" y="88" width="160" height="84" rx="4" fill="#0284c7"/>
+            <text x="215" y="134" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">② 活動載台塊</text>
+            <!-- Crossed Rollers + Preload Screws -->
+            <circle cx="125" cy="148" r="9" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+            <circle cx="305" cy="148" r="9" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+            <!-- Side Preload Set Screws! -->
+            <rect x="36" y="138" width="30" height="16" fill="#dc2626"/>
+            <text x="98" y="76" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">③ 側面「預壓止付螺絲」</text>
+            <line x1="88" y1="82" x2="54" y2="138" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="315" y="76" fill="#6d28d9" font-size="10.5" font-weight="bold" text-anchor="middle">④ 90°交錯小滾柱</text>
+            <line x1="305" y1="82" x2="305" y2="138" stroke="#6d28d9" stroke-width="1.5"/>
+
+            <!-- Right: Side Drive View (Micrometer/5-Phase Stepper + Roller Cage + U-Photo Sensor) -->
+            <rect x="424" y="24" width="732" height="232" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+            <text x="790" y="48" fill="#0369a1" font-size="12" font-weight="bold" text-anchor="middle">側面縱剖面：滾輪架漂移 (Cage Creep) ＋ 消隙拉簧 ＋ 五相馬達／U型光電</text>
+            <!-- 5-Phase Stepper or Micrometer -->
+            <rect x="448" y="88" width="125" height="90" rx="6" fill="#1e293b"/>
+            <text x="510" y="128" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">⑤ 五相步進馬達</text>
+            <text x="510" y="148" fill="#93c5fd" font-size="10" text-anchor="middle">(或手動精密測微頭)</text>
+            <!-- Fine pitch screw pushing carriage -->
+            <line x1="573" y1="133" x2="660" y2="133" stroke="#64748b" stroke-width="10"/>
+            <!-- Return Spring pulling carriage back against screw! -->
+            <path d="M 660 112 L 620 112" stroke="#eab308" stroke-width="4" stroke-dasharray="4"/>
+            <rect x="660" y="82" width="225" height="72" rx="6" fill="#0284c7"/>
+            <text x="772" y="122" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">滑動工作台面</text>
+            <!-- Roller Cage underneath -->
+            <rect x="640" y="160" width="275" height="24" rx="4" fill="#fef3c7" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="670" cy="172" r="6" fill="#475569"/><circle cx="715" cy="172" r="6" fill="#475569"/>
+            <circle cx="760" cy="172" r="6" fill="#475569"/><circle cx="805" cy="172" r="6" fill="#475569"/>
+            <circle cx="850" cy="172" r="6" fill="#475569"/><circle cx="890" cy="172" r="6" fill="#475569"/>
+            <text x="777" y="204" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">⑥ 塑膠滾輪保持架 (垂直裝或急停太猛會整排滑歪頂死盡頭 = Cage Creep!)</text>
+            <!-- U Photo Sensor -->
+            <rect x="975" y="112" width="44" height="58" rx="4" fill="#0f172a"/>
+            <rect x="988" y="124" width="18" height="28" fill="#fff"/>
+            <rect x="885" y="135" width="112" height="8" fill="#ef4444"/>
+            <text x="1030" y="96" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">⑦ U型光電開關與遮光鐵片</text>
+            <text x="1030" y="204" fill="#334155" font-size="10.5" text-anchor="middle">留足夠減速空間防撞牆!</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 七大零件功能拆解</strong><br>
+            • <strong>① 固定底座 V 型槽 ＋ ② 活動台</strong>：夾住中間滾柱保持直線移動不偏斜。<br>
+            • <strong>③ 側面預壓止付螺絲</strong>：往裡頂住滑軌消除間隙；調太緊卡死、調太鬆手推會晃！<br>
+            • <strong>④ 90° 交錯排列小滾柱 ＋ ⑥ 滾輪保持架</strong>：相鄰兩顆呈十字交錯排列，可同時承受上下左右重壓。<br>
+            • <strong>⑤ 五相微步進馬達 / 測微頭</strong>：每顆脈波只動 <code>0.5~2μm</code>；旁邊配消隙拉簧隨時拉緊螺帽消除倒退間隙。<br>
+            • <strong>⑦ U 型光電遮光片</strong>：走到原點切斷槽內紅外光就回報「歸零」。
+          </div>
+          <div style="background:#f5f3ff; border:2px solid #7c3aed; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#6d28d9;">🛠️ 現場調校 SOP（解決頂死與回程搖晃）</strong><br>
+            1. <strong>滾輪架偏移 (Cage Creep) 復位調校</strong>：滑台沒到底卻突然像撞鐵板硬頂死？拆下外蓋微鬆極限擋塊，<strong>斷電用手把台面推到兩端極限來回滑動 3 趟</strong>，把歪掉的保持架推回正中，並在控制器把「加減速時間」拉長一倍！<br>
+            2. <strong>預壓螺絲微調法</strong>：拿小型扭力六角起子，把側邊止付螺絲全退鬆半圈後，依序「從中間向兩側輕輕旋緊」，手推感覺<strong>無搖晃且單指可順滑推進</strong>即立刻鎖緊防鬆螺帽。<br>
+            3. <strong>底座鎖附平整</strong>：裝上桌面如發現某區段突緊，底座下墊 <code>0.02mm</code> 銅箔紙墊平，不可硬鎖把鋁底座拉彎！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 24: THK PRECISION（壓電陶瓷致動器＋柔性鉸鏈微動台）機械剖面與零側力調校圖
+DIAGRAMS.append({
+    "name": "fig24-mech-thk",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 24｜THK PRECISION 機械構造剖面：壓電陶瓷 (PZT)＋柔性鉸鏈平台＆雙扳手零側力調校</h1>
+          <p>看懂沒有馬達沒有齒輪、靠數百片陶瓷通電長高的極微結構；掌握「雙扳手抗扭法」、「＜55% RH 防潮」與電容表檢驗秘訣</p>
+        </div>
+        <span class="banner-tag">FIG. 24 THK 壓電構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #eab308; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #fde68a; border-radius:8px; display:block;">
+            <!-- Outer Aluminum Frame with Flexure Hinges -->
+            <rect x="45" y="45" width="650" height="190" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+            <text x="150" y="218" fill="#334155" font-size="11.5" font-weight="bold">① 一體線切割鋁合金彈性導片外框 (沒有滑軌沒有鋼珠!)</text>
+            <!-- Flexure cut-outs (Neck hinges!) -->
+            <circle cx="135" cy="95" r="14" fill="#fff" stroke="#64748b"/>
+            <circle cx="135" cy="175" r="14" fill="#fff" stroke="#64748b"/>
+            <circle cx="570" cy="95" r="14" fill="#fff" stroke="#64748b"/>
+            <circle cx="570" cy="175" r="14" fill="#fff" stroke="#64748b"/>
+            <text x="135" y="138" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">② 柔性鉸鏈</text>
+
+            <!-- Moving Center Stage -->
+            <rect x="440" y="68" width="105" height="135" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+            <text x="492" y="130" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">③ 活動載台</text>
+            <text x="492" y="148" fill="#e0f2fe" font-size="10.5" text-anchor="middle">(靠彈性微彎伸出)</text>
+
+            <!-- Stacked PZT Ceramic inside -->
+            <rect x="200" y="106" width="195" height="60" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="220" y1="106" x2="220" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="240" y1="106" x2="240" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="260" y1="106" x2="260" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="280" y1="106" x2="280" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="300" y1="106" x2="300" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="320" y1="106" x2="320" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="340" y1="106" x2="340" y2="166" stroke="#b45309" stroke-width="2"/>
+            <line x1="360" y1="106" x2="360" y2="166" stroke="#b45309" stroke-width="2"/>
+            <text x="297" y="96" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">④ 堆疊式壓電陶瓷片 (通 0~150V 就長高!)</text>
+            <!-- Ball tip -->
+            <circle cx="418" cy="136" r="14" fill="#475569"/>
+            <text x="398" y="198" fill="#475569" font-size="10.5" font-weight="bold" text-anchor="middle">⑤ 傳力鋼珠</text>
+
+            <!-- Strain gauge sensor -->
+            <rect x="245" y="182" width="110" height="22" rx="3" fill="#16a34a"/>
+            <text x="300" y="197" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">⑥ 應變規位置感測器</text>
+
+            <!-- Right Box: Double Wrench Calibration Illustration -->
+            <rect x="720" y="26" width="435" height="228" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="937" y="52" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">🔧 現場鎖附調校保命鐵則：雙扳手抗扭法！</text>
+            <rect x="742" y="70" width="390" height="86" rx="6" fill="#fff" stroke="#fecaca"/>
+            <text x="937" y="92" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">壓電陶瓷只耐「直直往下壓」，最怕「水平旋轉掰力」！</text>
+            <text x="937" y="114" fill="#334155" font-size="11" text-anchor="middle">✓ 左手必須用「另一支固定扳手」緊緊夾住活動載台側面不讓它動</text>
+            <text x="937" y="133" fill="#334155" font-size="11" text-anchor="middle">✓ 右手才去轉鎖鏡頭或轉接頭！單手硬轉扭力一傳進去馬上脆裂！</text>
+            <text x="937" y="150" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">🚨 嚴禁用 500V/1000V 傳統高阻搖表電它！改用三用電表「電容檔 ┤├」檢查</text>
+            <rect x="742" y="168" width="390" height="72" rx="6" fill="#ecfdf5" stroke="#16a34a"/>
+            <text x="937" y="190" fill="#15803d" font-size="11.5" font-weight="bold" text-anchor="middle">📊 電氣閉迴路 PID 調校與防潮要求</text>
+            <text x="937" y="210" fill="#166534" font-size="10.8" text-anchor="middle">• 濕度必須 ＜ 55% RH (或通乾燥氮氣吹掃，防 150V 表面銀電極電遷移短路)</text>
+            <text x="937" y="229" fill="#166534" font-size="10.8" text-anchor="middle">• 用示波器看階躍響應調「Notch Filter 凹口濾波器」壓掉機械共振峰！</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大無磨損核心零件拆解</strong><br>
+            • <strong>① 鋁合金外框 ＋ ② 柔性鉸鏈</strong>：整塊實心金屬線切割出細薄彎曲脖子，靠彈性微彎伸出 <code>10~100μm</code>，永遠免上油！<br>
+            • <strong>③ 活動載台 ＋ ⑤ 傳力鋼珠點</strong>：中間放一顆小圓珠當關節，讓陶瓷只吃純軸向推力不吃歪斜扭力。<br>
+            • <strong>④ 堆疊式壓電陶瓷 (PZT)</strong>：幾百層極薄陶瓷黏成柱狀，給 <code>0~150V</code> 直流電就微秒級長高，反應超快。<br>
+            • <strong>⑥ 應變規 / 電容回授感測器</strong>：彌補陶瓷本身「磁滯誤差」，閉迴路控制準度衝到奈米級。
+          </div>
+          <div style="background:#fffbeb; border:2px solid #d97706; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#b45309;">🛠️ 拆裝檢修與閉迴路調校 SOP</strong><br>
+            1. <strong>零側向扭力拆裝調校</strong>：安裝或拆卸物鏡前一定要<strong>「雙扳手對夾」</strong>固定活動台再轉螺紋；載重重心需落在台面正中心。<br>
+            2. <strong>電容值健檢法 (替代高阻表)</strong>：正常陶瓷就像一顆大電容（例如 <code>2.0 μF</code>）。關電拔頭後拿三用電表電容檔量測，若容量暴跌一半剩 <code>0.8 μF</code> 即代表陶瓷裡面裂掉！<br>
+            3. <strong>放大器閉迴路調校</strong>：換上不同重量的鏡頭時，利用示波器看方波階躍反應，微調放大器 <code>P/I</code> 增益與 <code>Notch Filter</code> 避免鏡頭震鈴過沖。
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 25: KURASHIKI KAKO 倉敷化工（主動式＋被動式空氣彈簧除振台）機械剖面與水平震動調校圖
+DIAGRAMS.append({
+    "name": "fig25-mech-kurashiki",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 25｜倉敷化工 (KURASHIKI KAKO) 除振桌剖面：空氣彈簧、水平閥與 Auto-Tuning</h1>
+          <p>透視蜂巢桌面、橡膠空氣彈簧、輔助儲氣筒、紅色運輸鎖緊螺絲與音圈主動抵消馬達；學會「水平閥調平 (＜0.1mm/m)」與重心改變校正</p>
+        </div>
+        <span class="banner-tag">FIG. 25 倉敷除振構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #16a34a; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #bbf7d0; border-radius:8px; display:block;">
+            <!-- Honeycomb Steel Tabletop -->
+            <rect x="65" y="42" width="760" height="54" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <text x="445" y="74" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">① 高剛性鋼製蜂巢阻尼台面 (Honeycomb Top — 必須擺設設備居中且保持水平!)</text>
+
+            <!-- Shipping Bolt WARNING! -->
+            <rect x="78" y="30" width="22" height="165" rx="3" fill="#dc2626"/>
+            <text x="90" y="218" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">⑥ 紅色運輸鎖固螺栓</text>
+            <text x="90" y="234" fill="#b91c1c" font-size="10" font-weight="bold" text-anchor="middle">(裝機必拆! 否則無防震)</text>
+
+            <!-- Air Springs + Surge Tank -->
+            <ellipse cx="265" cy="134" rx="56" ry="34" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+            <text x="265" y="139" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">② 橡膠空氣彈簧</text>
+            <rect x="215" y="176" width="100" height="44" rx="8" fill="#334155"/>
+            <text x="265" y="202" fill="#cbd5e1" font-size="10.5" font-weight="bold" text-anchor="middle">③ 輔助儲氣筒</text>
+            <line x1="265" y1="168" x2="265" y2="176" stroke="#38bdf8" stroke-width="6"/>
+
+            <!-- Leveling Valve -->
+            <rect x="405" y="114" width="128" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+            <text x="469" y="135" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">④ 機械水平高度閥</text>
+            <text x="469" y="152" fill="#334155" font-size="9.5" text-anchor="middle">(像馬桶浮球自動充放氣)</text>
+            <line x1="469" y1="96" x2="469" y2="114" stroke="#2563eb" stroke-width="4"/>
+
+            <!-- Active Vibration Sensor & Voice Coil Actuator -->
+            <rect x="615" y="102" width="150" height="72" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="690" y="128" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">⑤ 震動感測器＋</text>
+            <text x="690" y="146" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">主動音圈推力馬達</text>
+            <text x="690" y="164" fill="#166534" font-size="9.5" text-anchor="middle">(即時反向推力消震!)</text>
+
+            <!-- Floor Frame -->
+            <rect x="65" y="242" width="760" height="22" rx="4" fill="#64748b"/>
+            <text x="445" y="257" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">地面固定腳座架 (承受建築物與樓下傳來的地板震動)</text>
+
+            <!-- Right Panel: Calibration Gauge / Auto-Tuning -->
+            <rect x="855" y="26" width="305" height="238" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+            <text x="1007" y="52" fill="#15803d" font-size="13" font-weight="bold" text-anchor="middle">📐 裝機水平＆主動防震調校要領</text>
+            <rect x="875" y="68" width="265" height="84" rx="6" fill="#fff" stroke="#bbf7d0"/>
+            <text x="1007" y="88" fill="#0f172a" font-size="11.2" font-weight="bold" text-anchor="middle">1. 四角氣墊水平高度調校 (誤差＜0.1mm/m)</text>
+            <text x="1007" y="108" fill="#334155" font-size="10.3" text-anchor="middle">放高精度氣泡水平儀在桌面，順逆轉動各腳</text>
+            <text x="1007" y="125" fill="#334155" font-size="10.3" text-anchor="middle">④ 水平閥感測推桿高度，調平後鎖緊防鬆螺帽!</text>
+            <text x="1007" y="143" fill="#0284c7" font-size="10" font-weight="bold" text-anchor="middle">建議氣源壓力：0.4 ~ 0.6 MPa 乾燥空氣</text>
+
+            <rect x="875" y="164" width="265" height="86" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="1007" y="185" fill="#b45309" font-size="11.5" font-weight="bold" text-anchor="middle">2. 變更桌載必按「Auto-Tuning」!</text>
+            <text x="1007" y="205" fill="#78350f" font-size="10.3" text-anchor="middle">每次搬上或撤除設備，控制箱必須按</text>
+            <text x="1007" y="222" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">Auto-Tuning 重新辨識桌子總重量!</text>
+            <text x="1007" y="240" fill="#78350f" font-size="10" text-anchor="middle">狂抖故障抓兇：先關主動電切被動模式檢查!</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大防震結構零件說明</strong><br>
+            • <strong>① 蜂巢鋼製桌面</strong>：中間是蜂巢六角支架，超硬極輕能防止桌板本身像大鼓一樣共振。<br>
+            • <strong>② 橡膠空氣彈簧 ＋ ③ 輔助儲氣筒</strong>：靠內部大儲氣筒增加空氣緩衝體積，讓除振能力低到 <code>1~2 Hz</code>。<br>
+            • <strong>④ 機械水平高度閥</strong>：桌上多放東西沉下去就自動補氣浮起、搬走就自動排氣降回原高。<br>
+            • <strong>⑤ 震動感測器＋音圈推力器</strong>：主動抗噪耳機核心！偵測微震後瞬間反推抵消。<br>
+            • <strong>⑥ 紅色運輸固定螺絲</strong>：運送時怕氣球被甩壞鎖緊的螺絲，現場裝好機一定要拆下來！
+          </div>
+          <div style="background:#ecfdf5; border:2px solid #16a34a; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#15803d;">🛠️ 現場水平＆呼吸晃動調校 SOP</strong><br>
+            1. <strong>拆除運輸鎖＋檢查過濾器排水</strong>：拆光四角落紅色螺絲，把空壓機調壓閥調至 <code>0.5 MPa</code>，確定桌面浮起離開下框 <code>3~5 mm</code>。<br>
+            2. <strong>水平高度閥調校</strong>：微鬆水平閥感測桿鎖緊螺帽，看著氣泡水平儀慢慢轉動調整桿把桌面向前後左右校正到 <strong>&lt; 0.1 mm/m</strong>。<br>
+            3. <strong>主動控制箱 Auto-Tuning 與止振抓漏</strong>：重物定位後按 <code>Auto-Tuning</code>（約 30 秒完成）；若桌上不開電也上下呼吸 (Hunting)，清洗換掉被油水卡住的水平小氣閥！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 26: SONIC CORPORATION（外夾式超音波流量計＆ 3D 風速計）結構原理與安裝距離調校圖
+DIAGRAMS.append({
+    "name": "fig26-mech-sonic",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 26｜SONIC CORPORATION 結構圖：外夾式超音波流量計 ＆ 3D 風速計安裝距離調校</h1>
+          <p>透視管外「V 型 / Z 型反射音波路徑」、白色矽脂耦合劑排氣密貼、上游 10D / 下游 5D 直管距，以及 3D 風速計零點罩袋校準法</p>
+        </div>
+        <span class="banner-tag">FIG. 26 SONIC 結構調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #0284c7; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #bae6fd; border-radius:8px; display:block;">
+            <!-- Left: Clamp-On Liquid Flowmeter Pipe Diagram -->
+            <rect x="20" y="20" width="760" height="240" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+            <text x="400" y="44" fill="#0369a1" font-size="12.5" font-weight="bold" text-anchor="middle">外夾式超音波流量計結構：V 法貼裝與直管段要求 (不碰藥水、不切斷管路!)</text>
+            <!-- Pipe walls -->
+            <line x1="45" y1="120" x2="755" y2="120" stroke="#334155" stroke-width="8"/>
+            <line x1="45" y1="205" x2="755" y2="205" stroke="#334155" stroke-width="8"/>
+            <rect x="45" y="124" width="710" height="77" fill="#e0f2fe"/>
+            <text x="120" y="166" fill="#0284c7" font-size="12" font-weight="bold">水流方向 ➔➔ (必滿管!)</text>
+
+            <!-- Clamp-On Mounting Rail & Transducers -->
+            <rect x="290" y="88" width="290" height="14" rx="3" fill="#94a3b8"/>
+            <rect x="315" y="96" width="58" height="22" rx="3" fill="#0f172a"/>
+            <text x="344" y="111" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">① 上游探頭</text>
+            <rect x="495" y="96" width="58" height="22" rx="3" fill="#0f172a"/>
+            <text x="524" y="111" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">② 下游探頭</text>
+            <!-- White Silicone Grease Layer -->
+            <rect x="318" y="116" width="52" height="5" fill="#fef08a"/>
+            <rect x="498" y="116" width="52" height="5" fill="#fef08a"/>
+            <!-- V-shape Sound Wave bounce! -->
+            <path d="M 344 121 L 434 201 L 524 121" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6"/>
+            <text x="434" y="76" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">📏 L 距離照主機輸入管徑後精算刻度調整鎖緊!</text>
+            <text x="434" y="188" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">③ V型反射音波路徑 + 白色矽脂擠出空氣!</text>
+
+            <!-- Upstream 10D / Downstream 5D labels -->
+            <line x1="65" y1="230" x2="310" y2="230" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="187" y="248" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">④ 上游直管 ≧ 10 × 管徑 (10D 遠離彎頭!)</text>
+            <line x1="560" y1="230" x2="740" y2="230" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="650" y="248" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">下游直管 ≧ 5D</text>
+
+            <!-- Right: 3D Ultrasonic Anemometer -->
+            <rect x="800" y="20" width="360" height="240" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+            <text x="980" y="44" fill="#15803d" font-size="12" font-weight="bold" text-anchor="middle">⑤ 3D 超音波風速計探頭支架調校</text>
+            <!-- 3-Axis probe arm sketch -->
+            <line x1="980" y1="190" x2="980" y2="95" stroke="#475569" stroke-width="7"/>
+            <line x1="910" y1="130" x2="1050" y2="100" stroke="#0f172a" stroke-width="3"/>
+            <line x1="910" y1="100" x2="1050" y2="130" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="910" cy="100" r="8" fill="#ef4444"/><circle cx="1050" cy="130" r="8" fill="#ef4444"/>
+            <circle cx="910" cy="130" r="8" fill="#0284c7"/><circle cx="1050" cy="100" r="8" fill="#0284c7"/>
+            <!-- Bag test note -->
+            <rect x="820" y="198" width="320" height="50" rx="6" fill="#fff" stroke="#16a34a"/>
+            <text x="980" y="218" fill="#dc2626" font-size="10.8" font-weight="bold" text-anchor="middle">🛍️ 現場零點校準絕招：無風塑膠袋罩住探頭!</text>
+            <text x="980" y="237" fill="#334155" font-size="10.2" text-anchor="middle">應顯示 0.00 m/s；若仍有假風速＝支架被擦撞歪了 0.5mm!</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大檢測構造零件說明</strong><br>
+            • <strong>①② 上下游收發探頭與不鏽鋼軌道尺</strong>：內部裝壓電發聲晶片斜射進管壁，靠夾具刻度固定兩探頭精確距離。<br>
+            • <strong>③ 白色超音波矽脂耦合劑</strong>：填滿探頭跟塑膠/鐵管表面微小凹凸隙縫，把「阻擋音波的空氣」完全趕跑！<br>
+            • <strong>④ 上游 10D / 下游 5D 滿管段</strong>：水流剛轉過彎頭會打轉產生亂流誤差，一定要挑筆直滿水管段安裝。<br>
+            • <strong>⑤ 3D 風速計正交支架 ＋ ⑥ 訊號轉換箱</strong>：將時間差 <code>Δt</code> 轉換為 <code>4-20mA</code> 或 <code>RS-485</code> 給電腦監控。
+          </div>
+          <div style="background:#f0f9ff; border:2px solid #0284c7; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0369a1;">🛠️ 現場安裝計算與訊號調校 SOP</strong><br>
+            1. <strong>精算貼裝間距 (Mounting Spacing)</strong>：拿捲尺量真實外徑周長、選正確管材質（PVC / SUS / PTFE）與液體種類輸入主機，主機會直接算出<strong>兩顆探頭應相距幾毫米 (mm)</strong>，對準軌道刻度鎖緊。<br>
+            2. <strong>V 法 vs Z 法挑選</strong>：管徑小或純淨水用 <strong>V 法</strong>（同側來回反射路長更準）；大管徑或混濁液改對夾 <strong>Z 法</strong>（直接穿透訊號最強）。<br>
+            3. <strong>進畫面看『Signal 強度 / 品質』</strong>：調微移距離讓訊號強度最大化 (＞70%) 後塗足矽脂鎖定；3D 風速計每年罩袋確認 <code>Zero Calibration</code>！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 27: ABB（ACS580 / ACS880 工業變頻器）內部結構剖面與馬達 ID Run 調校圖
+DIAGRAMS.append({
+    "name": "fig27-mech-abb",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 27｜ABB 工業變頻器內部結構剖面：動力流層次、風道散熱與馬達 ID Run 自學習調校</h1>
+          <p>拆開外殼看懂前段整流橋、緩衝電阻、蓄水大電容、IGBT 開關、底部快拆風扇風道，以及調校核心「輸入馬達銘牌 + ID Run」</p>
+        </div>
+        <span class="banner-tag">FIG. 27 ABB 內部構造調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #dc2626; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #fecaca; border-radius:8px; display:block;">
+            <!-- Outer VFD Chassis + Top/Bottom 15cm Clearance! -->
+            <rect x="45" y="18" width="665" height="245" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+            <text x="377" y="38" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">⬆️ 上方與下方至少留 10~15 cm 垂直散熱空間 (絕對不可橫躺安裝!)</text>
+
+            <!-- Control Panel & I/O -->
+            <rect x="65" y="52" width="160" height="82" rx="6" fill="#0f172a"/>
+            <text x="145" y="84" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">① 中文協助控制面板</text>
+            <text x="145" y="106" fill="#38bdf8" font-size="10" text-anchor="middle">設參數 + 執行 ID Run</text>
+            <text x="145" y="122" fill="#94a3b8" font-size="9.5" text-anchor="middle">&amp; I/O 控制端子排</text>
+
+            <!-- Power Flow: Rectifier + Pre-charge -> DC Capacitors -> IGBT -->
+            <rect x="242" y="52" width="135" height="82" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="309" y="82" fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle">② 整流二極體橋</text>
+            <text x="309" y="102" fill="#7f1d1d" font-size="10" text-anchor="middle">＋緩衝充電電阻</text>
+            <text x="309" y="120" fill="#dc2626" font-size="9.5" text-anchor="middle">(勿狂切開關電源!)</text>
+
+            <rect x="392" y="52" width="135" height="82" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="459" y="82" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">③ 直流大電容排</text>
+            <text x="459" y="102" fill="#78350f" font-size="10" text-anchor="middle">(蓄水穩壓 DC Bus)</text>
+            <text x="459" y="120" fill="#dc2626" font-size="9.5" text-anchor="middle">(斷電等5分才不電人)</text>
+
+            <rect x="542" y="52" width="148" height="82" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="616" y="82" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">④ IGBT 開關模組</text>
+            <text x="616" y="102" fill="#1e3a8a" font-size="10" text-anchor="middle">切出 10~60Hz 電波</text>
+            <text x="616" y="120" fill="#2563eb" font-size="9.5" text-anchor="middle">緊貼後方大型鋁散熱鰭片</text>
+
+            <!-- Bottom Terminals & Quick-Detach Fan -->
+            <rect x="65" y="148" width="462" height="58" rx="6" fill="#1e293b"/>
+            <text x="296" y="172" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">⑥ 底部動力端子排：輸入 [L1/L2/L3] ｜ 外接煞車電阻 [BRK+/-] ｜ 輸出馬達 [U/V/W]</text>
+            <text x="296" y="192" fill="#cbd5e1" font-size="10" text-anchor="middle">⚠️ U/V/W 請用遮蔽線且「整圈 360° 壓緊接地線夾」擋高頻干擾，每年定期重鎖防止螺絲鬆動燒融!</text>
+
+            <rect x="542" y="148" width="148" height="58" rx="6" fill="#16a34a"/>
+            <text x="616" y="174" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">⑤ 底部快拆風扇</text>
+            <text x="616" y="192" fill="#dcfce7" font-size="9.8" text-anchor="middle">(第 1 名易積灰跳 OH!)</text>
+
+            <text x="377" y="238" fill="#475569" font-size="11" font-weight="bold" text-anchor="middle">💨 下吹上排散熱風道：冷空氣從底部風扇吸入 ➔ 吹過後方鋁鰭片帶走 IGBT 高熱</text>
+
+            <!-- Right Box: ABB ID Run Calibration -->
+            <rect x="730" y="18" width="430" height="245" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="945" y="45" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">⚡ ABB 變頻器精準調校核心：ID Run 自學習!</text>
+            <rect x="748" y="60" width="394" height="104" rx="6" fill="#fff" stroke="#fecaca"/>
+            <text x="945" y="82" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">為什麼光接好線馬達轉起來還會抖或低速沒力？</text>
+            <text x="945" y="102" fill="#334155" font-size="10.4" text-anchor="middle">1. 照馬達身上鐵牌把「額定電壓/電流/Hz/轉速/kW」輸入參數 (99組)</text>
+            <text x="945" y="121" fill="#dc2626" font-size="10.8" font-weight="bold" text-anchor="middle">2. 執行「ID Run (靜止/旋轉自學習)」讓變頻器量出馬達體質!</text>
+            <text x="945" y="140" fill="#334155" font-size="10.2" text-anchor="middle">(變頻器送出測試電量完線圈電阻電感後，直接扭力控制超穩!)</text>
+            <text x="945" y="156" fill="#0369a1" font-size="10" text-anchor="middle">3. 依需求調整加減速時間 (Accel/Decel) 與 S 曲線防止起停晃動</text>
+
+            <rect x="748" y="176" width="394" height="74" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="945" y="198" fill="#b45309" font-size="11.2" font-weight="bold" text-anchor="middle">🛑 維修備品喚醒與換新保命法則</text>
+            <text x="945" y="218" fill="#78350f" font-size="10.2" text-anchor="middle">• 換新變頻器前必先「拆下 U/V/W 線用高阻計量馬達對地 ＞50MΩ」</text>
+            <text x="945" y="236" fill="#78350f" font-size="10.2" text-anchor="middle">• 倉庫放超過 2 年備品需用調壓器逐步升壓幫大電容整形 (Reforming)</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大內部構造拆解說明</strong><br>
+            • <strong>① 中文控制面板</strong>：設定參數、觀看電流負載百分比、執行開關機與 <code>ID Run</code> 學習。<br>
+            • <strong>② 整流橋 ＋ 緩衝電阻</strong>：先把交流電變直流，靠小水泥緩衝電阻阻擋開機瞬間大電流湧入。<br>
+            • <strong>③ 直流大電容排 (DC Link)</strong>：像超級儲水池維持直流平穩，斷電後需等 5 分鐘才會放完高壓電。<br>
+            • <strong>④ IGBT 核心開關</strong>：貼在鋁鰭片上高速開關造出任意頻率；後面馬達一漏電這裡最容易炸。<br>
+            • <strong>⑤ 底部快拆散熱風扇 ＋ ⑥ 端子遮蔽接地夾</strong>：風扇每 3~4 年換新、輸出電纜銅網須整圈夾緊接地。
+          </div>
+          <div style="background:#fef2f2; border:2px solid #dc2626; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#b91c1c;">🛠️ 現場參數＆機械維護調校 SOP</strong><br>
+            1. <strong>裝機調校三部曲</strong>：輸入馬達銘牌參數 (Group 99) ➔ 執行 <strong>靜止式 (Standstill) 或完整旋轉式 (Normal) <code>ID Run</code></strong> ➔ 試跑設定合理「加速／減速秒數」，若大轉盤急停報過壓 (OV) 就拉長減速時間或裝外接煞車電阻。<br>
+            2. <strong>端子扭力複鎖與清灰調校</strong>：每年停機拿扭力起子依手冊扭力重鎖 <code>L1/L2/L3</code> 與 <code>U/V/W</code>，用塑膠毛刷與無油乾空氣清乾淨風道底部散熱片。<br>
+            3. <strong>過濾極限溫度檢視</strong>：進面板看「風扇運轉時數」與「散熱片實測溫度 (<code>&lt; 75℃</code> 為佳)」。
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
+# Fig 28: COSEL 科索電源供應器（交換式電源與濾波器）內部構造分解與 V.ADJ 調校圖
+DIAGRAMS.append({
+    "name": "fig28-mech-cosel",
+    "width": 1280,
+    "height": 860,
+    "body": """
+    <div class="canvas">
+      <div class="banner">
+        <div>
+          <h1>圖解 28｜COSEL 科索電源內部構造剖面：EMI 濾波、變壓器隔離牆與 V.ADJ 輸出微調</h1>
+          <p>透視交流變直流的四關卡電路與散熱片配置；學會拿小塑膠起子微調「V.ADJ 電壓補線損」、示波器抓 Ripple 老化與續流二極體接法</p>
+        </div>
+        <span class="banner-tag">FIG. 28 COSEL 構造與調校</span>
+      </div>
+      <div class="body-pad" style="padding:14px 22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#f8fafc; border:2px solid #0284c7; border-radius:12px; padding:10px 14px;">
+          <svg viewBox="0 0 1180 280" width="100%" style="background:#fff; border:1px solid #bae6fd; border-radius:8px; display:block;">
+            <!-- Outer Aluminum Case (Open/Enclosed) -->
+            <rect x="30" y="34" width="790" height="218" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+            <text x="425" y="24" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">⚠️ 自然對流散熱電源嚴禁「上下顛倒裝」或「貼死線槽堵氣孔」；粉塵廠務必選有鐵蓋 (Enclosed) 防掉落鐵屑短路!</text>
+
+            <!-- Primary HV Area (Left) -->
+            <rect x="48" y="48" width="315" height="190" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="205" y="68" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">高壓一次側 (⚡ 斷電後內部仍殘留 300V+!)</text>
+            <rect x="64" y="84" width="128" height="62" rx="5" fill="#fff" stroke="#ef4444"/>
+            <text x="128" y="108" fill="#b91c1c" font-size="10.8" font-weight="bold" text-anchor="middle">① AC 保險絲</text>
+            <text x="128" y="128" fill="#7f1d1d" font-size="10" text-anchor="middle">＋ EMI 共模濾波線圈</text>
+
+            <rect x="208" y="84" width="138" height="62" rx="5" fill="#1e293b"/>
+            <text x="277" y="108" fill="#fde047" font-size="10.8" font-weight="bold" text-anchor="middle">② 400V 大濾波電容</text>
+            <text x="277" y="128" fill="#cbd5e1" font-size="9.5" text-anchor="middle">(拆解前必用電阻放電!)</text>
+
+            <rect x="64" y="160" width="282" height="64" rx="5" fill="#cbd5e1" stroke="#475569"/>
+            <text x="205" y="188" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">一次側鋁散熱片＋高壓切換電晶體 (MOSFET)</text>
+            <text x="205" y="206" fill="#334155" font-size="9.5" text-anchor="middle">把直流切成數十萬 Hz 高頻脈衝送進變壓器</text>
+
+            <!-- Isolation Wall: Transformer & Optocoupler -->
+            <rect x="378" y="48" width="128" height="190" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+            <text x="442" y="72" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">③ 安全隔離牆</text>
+            <rect x="394" y="88" width="96" height="72" rx="5" fill="#facc15" stroke="#ca8a04"/>
+            <text x="442" y="120" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">高頻主變壓器</text>
+            <text x="442" y="138" fill="#78350f" font-size="9.5" text-anchor="middle">高壓變低壓+隔離</text>
+            <rect x="394" y="176" width="96" height="44" rx="4" fill="#1e293b"/>
+            <text x="442" y="202" fill="#4ade80" font-size="10.2" font-weight="bold" text-anchor="middle">⑤ 光耦合器回授</text>
+
+            <!-- Secondary LV Area (Right) -->
+            <rect x="520" y="48" width="282" height="190" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="661" y="68" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">安全低壓二次側 (24V DC 輸出區)</text>
+            <rect x="536" y="84" width="132" height="72" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="602" y="110" fill="#38bdf8" font-size="10.8" font-weight="bold" text-anchor="middle">④ 105°C 低阻輸出</text>
+            <text x="602" y="128" fill="#fff" font-size="10.8" font-weight="bold" text-anchor="middle">電解電容排</text>
+            <text x="602" y="145" fill="#fca5a5" font-size="9.5" text-anchor="middle">(老化乾掉＝紋波大!)</text>
+
+            <!-- V.ADJ Trim Pot! -->
+            <rect x="680" y="84" width="108" height="72" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="734" cy="112" r="14" fill="#2563eb"/>
+            <line x1="726" y1="112" x2="742" y2="112" stroke="#fff" stroke-width="3"/>
+            <text x="734" y="143" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">⑥ V.ADJ 旋鈕</text>
+
+            <!-- Output Terminals + Flyback Diode Reminder -->
+            <rect x="536" y="168" width="252" height="58" rx="5" fill="#fff" stroke="#2563eb"/>
+            <text x="662" y="190" fill="#0f172a" font-size="10.8" font-weight="bold" text-anchor="middle">輸出銅端子：[+V / -V / FG 地線]</text>
+            <text x="662" y="210" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">帶電磁閥/煞車線圈必並聯「續流二極體」防逆壓!</text>
+
+            <!-- Right Panel: V.ADJ + Derating + Oscilloscope Check -->
+            <rect x="840" y="34" width="320" height="218" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <text x="1000" y="60" fill="#0f766e" font-size="13" font-weight="bold" text-anchor="middle">🔧 COSEL 電源三大現場調校實務</text>
+            <rect x="858" y="76" width="284" height="72" rx="6" fill="#fff" stroke="#99f6e4"/>
+            <text x="1000" y="96" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">1. V.ADJ 微調補償電線壓降</text>
+            <text x="1000" y="115" fill="#334155" font-size="10.2" text-anchor="middle">三用電表量「設備遠端」僅 23.2V 時：</text>
+            <text x="1000" y="133" fill="#15803d" font-size="10.5" font-weight="bold" text-anchor="middle">塑膠起子輕轉 V.ADJ 把輸出微升到 24.30V!</text>
+
+            <rect x="858" y="160" width="284" height="78" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="1000" y="180" fill="#b45309" font-size="11" font-weight="bold" text-anchor="middle">2. 高溫降額曲線 ＋ 示波器健檢</text>
+            <text x="1000" y="200" fill="#78350f" font-size="10.2" text-anchor="middle">• 電箱達 60℃ 時輸出僅能用到標示 60% 瓦數!</text>
+            <text x="1000" y="218" fill="#dc2626" font-size="10.2" font-weight="bold" text-anchor="middle">• 示波器 AC 耦合測紋波須 ＜ 150 mVp-p</text>
+            <text x="1000" y="232" fill="#78350f" font-size="9.5" text-anchor="middle">否則 ④ 電容已經老化乾枯須整顆更換!</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#0f172a;">🔩 六大內部電力零件拆解說明</strong><br>
+            • <strong>① 保險絲 ＋ EMI 濾波線圈</strong>：擋掉外界高頻突波干擾進來，也防止電源雜訊跑出去弄髒電網。<br>
+            • <strong>② 400V 高壓主電容</strong>：高壓大蓄水池（斷電拆機前必先放電至 0V!）。<br>
+            • <strong>③ 高頻主變壓器 ＋ ⑤ 光耦合器</strong>：建立安全隔離牆，靠「紅外線光束」告訴一次側現在電壓夠不夠穩，雙邊完全不共地。<br>
+            • <strong>④ 105℃ 長壽輸出電容排</strong>：濾平出口電壓，決定設備當不當機的靈魂部件。<br>
+            • <strong>⑥ V.ADJ 微調電位器</strong>：出廠定在 <code>24.0V</code>，可微調約 <code>±10%</code> (21.6V ~ 26.4V)。
+          </div>
+          <div style="background:#eff6ff; border:2px solid #2563eb; border-radius:10px; padding:10px 14px; font-size:11.6px; line-height:1.52;">
+            <strong style="font-size:13.5px; color:#1d4ed8;">🛠️ 現場電壓微調與保護調校 SOP</strong><br>
+            1. <strong>拿「絕緣塑膠調整起子」微調 V.ADJ</strong>：帶載開機狀態下把三用電表並聯跨接遠端 PLC/煞車端，順時針輕轉 <code>V.ADJ</code> 直到現場端吃飽 <code>24.0V ~ 24.3V</code>（⚠️ 切勿拿太大鐵起子硬轉碎陶瓷微調片！）。<br>
+            2. <strong>FG 接地與低漏電濾波調配</strong>：<code>FG</code> 接頭必須鎖實大地線才會有 EMI 防雜訊效果；若整排裝超過 10 台跳總漏電開關，改選 <code>NAC/NAM</code> 低漏電濾波器。<br>
+            3. <strong>熱電容健檢調校</strong>：每年夏季開箱量溫度與示波器 AC 耦合 <code>Ripple</code>；溫升 10℃ 電容壽命直接砍半！
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+})
+
 
 def render_all():
     for d in DIAGRAMS:
