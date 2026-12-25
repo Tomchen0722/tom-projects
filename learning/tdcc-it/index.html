@@ -32,13 +32,17 @@
         </div>
       </div>
       <div class="header-controls">
-        <button class="btn-icon" id="theme-toggle" title="切換深色/淺色主題">
+        <button class="btn-icon no-tts" id="btn-tts-rate" title="切換英文發音語速 (0.88x 清晰慢速 / 1.0x 原速)" onclick="const r = window.tdccTts.toggleRate(); this.innerText = r < 0.95 ? '0.88x' : '1.0x';" style="width:auto; padding:0 10px; font-size:0.78rem; font-weight:700;">0.88x</button>
+        <button class="btn-icon no-tts" id="btn-tts-stop" title="停止語音播放" onclick="window.tdccTts.stop()">
+          <i class="fas fa-volume-xmark"></i>
+        </button>
+        <button class="btn-icon no-tts" id="theme-toggle" title="切換深色/淺色主題">
           <i class="fas fa-moon"></i>
         </button>
-        <button class="btn-icon" id="reset-progress" title="重置答題紀錄">
+        <button class="btn-icon no-tts" id="reset-progress" title="重置答題紀錄">
           <i class="fas fa-rotate-right"></i>
         </button>
-        <a href="../../index.html" class="btn-icon" title="返回總儀表板">
+        <a href="../../index.html" class="btn-icon no-tts" title="返回總儀表板">
           <i class="fas fa-home"></i>
         </a>
       </div>
@@ -49,7 +53,7 @@
   <nav class="nav-tabs">
     <div class="tabs-container">
       <button class="tab-btn active" data-tab="tab-notes">
-        <i class="fas fa-book-bookmark"></i> 考點核心講義 <span class="badge" id="notes-badge">6 大模組</span>
+        <i class="fas fa-book-bookmark"></i> 考點核心講義 <span class="badge" id="notes-badge">8 大模組</span>
       </button>
       <button class="tab-btn" data-tab="tab-quiz">
         <i class="fas fa-list-check"></i> 400題全真題庫 <span class="badge" id="quiz-badge">400 題</span>
@@ -491,8 +495,8 @@
               </tr>
               <tr>
                 <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 600;">資通安全管理法 (A 級機關)</td>
-                <td style="padding: 0.75rem; border: 1px solid var(--border-color);">核心系統需具備異地備援、每年執行無預警資安演練、資安事件 1 小時內通報</td>
-                <td style="padding: 0.75rem; border: 1px solid var(--border-color);">VMware vSphere HA/DRS 叢集雙活架構、3-2-1 離線不可篡改備份、全自動化 SOC SIEM 告警聯動</td>
+                <td style="padding: 0.75rem; border: 1px solid var(--border-color);">核心系統需具備異地備援、每年兩次社交工程演練、重大資安事件知悉後 30 分鐘內初報</td>
+                <td style="padding: 0.75rem; border: 1px solid var(--border-color);">VMware vSphere HA/DRS 叢集雙活架構、3-2-1-1-0 離線不可篡改 WORM 備份、全自動化 SOC SIEM 告警聯動</td>
               </tr>
               <tr>
                 <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 600;">ISO/IEC 27001:2022</td>
@@ -509,12 +513,68 @@
         </div>
       </div>
 
+      <!-- Essential Ports & Event IDs + TDCC Business Matrix -->
+      <div class="question-card" style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 0.75rem;">
+          <i class="fas fa-network-wired"></i> Windows / AD / VMware 關鍵通訊埠 (Ports) ＆ 資安 Event ID 搶分對照表
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;">
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
+            <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">🔌 核心服務通訊埠 (Firewall Ports)</div>
+            <div style="font-size: 0.85rem; line-height: 1.7;">
+              • <strong>TCP/UDP 53 (DNS)</strong>：網域 SRV 定位解析（防外部 DNS Tunneling）<br>
+              • <strong>TCP/UDP 88 (Kerberos)</strong>：AS/TGS 票據發放與驗證（誤差須 ＜ 5 分鐘）<br>
+              • <strong>UDP 123 (NTP)</strong>：由 PDC Emulator 負責全網時間校準<br>
+              • <strong>TCP 135 (RPC Endpoint Mapper)</strong>：WMI 與 AD 複寫動態高埠入口<br>
+              • <strong>TCP 389 / 636 (LDAP / LDAPS)</strong>：金融內網應停用明文 389，改採憑證加密 636<br>
+              • <strong>TCP 445 (SMB)</strong>：GPO SYSVOL 存取（OA 端點之間必須阻斷防勒索擴散）<br>
+              • <strong>TCP 5985 / 5986 (WinRM HTTP/HTTPS)</strong>：PowerShell Remoting 與 JEA 管理通道<br>
+              • <strong>TCP 443 / 902 / 8000 (vSphere)</strong>：vCenter Web (443)、ESXi NFC (902)、vMotion (8000)
+            </div>
+          </div>
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid var(--danger);">
+            <div style="font-weight: 700; color: var(--danger); margin-bottom: 0.5rem;">🚨 資安鑑識必背 Windows Event ID</div>
+            <div style="font-size: 0.85rem; line-height: 1.7;">
+              • <strong>Event 4624 / 4625</strong>：成功登入 vs 登入失敗（Logon Type 2 本機 / 3 網路 / 10 RDP）<br>
+              • <strong>Event 4648</strong>：使用 Explicit Credentials（明確憑證嘗試橫向切換）<br>
+              • <strong>Event 4688</strong>：新行程建立（需開 GPO Include Command Line 抓混淆指令）<br>
+              • <strong>Event 4697 / 7045</strong>：新系統服務安裝（抓 PsExec / Cobalt Strike 後門）<br>
+              • <strong>Event 4720 / 4728 / 4732</strong>：新增帳號或加入 Domain Admins 等特權群組<br>
+              • <strong>Event 4768 / 4769</strong>：Kerberos TGT / Service Ticket（RC4 降級代表 Kerberoasting）<br>
+              • <strong>Event 1102 / 104</strong>：安全或系統稽核日誌被清除（最高警報！）<br>
+              • <strong>Event 4104 (PowerShell)</strong>：Script Block Logging（還原 Base64 解密原始碼）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TDCC Core Architecture & 3-2-1-1-0 Backup -->
+      <div class="question-card" style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 0.75rem;">
+          <i class="fas fa-building-shield"></i> 臺灣集保結算所 (TDCC) 業務平台與 3-2-1-1-0 不可變動備份架構
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; font-size: 0.86rem; line-height: 1.65;">
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border-top: 4px solid var(--secondary);">
+            <strong style="color: var(--secondary);">🏦 集保核心系統與周邊數位服務：</strong><br>
+            負責上市櫃/興櫃股票、債票券與期貨集中保管劃撥結算，並提供 <strong>ePASSBOOK (集保e存摺)</strong>、<strong>eVoting (股東會電子投票)</strong>、<strong>FundClear (境外基金觀測站)</strong> 及 <strong>AML Screening (反洗錢查詢系統)</strong>。OA 電腦嚴格與核心結算網段隔離，僅能透過 PAW 雙因子＋PAM 堡壘機維運。
+          </div>
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border-top: 4px solid var(--accent);">
+            <strong style="color: var(--accent);">🛡️ 金融 3-2-1-1-0 勒索防禦黃金備份原則：</strong><br>
+            • <strong>3</strong> 份完整資料複本（1 生產 + 2 備份）<br>
+            • <strong>2</strong> 種以上異質儲存媒體（SAN 陣列 + LTO 磁帶／物件儲存）<br>
+            • <strong>1</strong> 份異地存放 (Offsite DR 備援中心)<br>
+            • <strong>1</strong> 份離線／<strong>不可變動儲存 (Immutable WORM)</strong>，到期前連 Root/Admin 都無法刪改！<br>
+            • <strong>0</strong> 錯誤驗證 (SureBackup 沙盒自動開機還原測試零錯誤)
+          </div>
+        </div>
+      </div>
+
       <!-- Essential Acronyms Cheat Sheet -->
       <div class="question-card">
         <h3 style="font-size: 1.2rem; color: var(--primary); margin-bottom: 0.75rem;">
-          <i class="fas fa-spell-check"></i> 考場必備 30 個核心英文縮寫與專有名詞一覽
+          <i class="fas fa-spell-check"></i> 考場必備 36 個核心英文縮寫與專有名詞一覽（全詞點擊或點 🔊 即聽英文發音）
         </h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; font-size: 0.85rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 0.75rem; font-size: 0.85rem;">
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
             <strong>EDR</strong>: Endpoint Detection and Response (端點偵測與回應)
           </div>
@@ -531,6 +591,9 @@
             <strong>TGT</strong>: Ticket Granting Ticket (票據授權票據)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>TGS</strong>: Ticket Granting Service (票據授權服務)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
             <strong>PAW</strong>: Privileged Access Workstation (特權存取工作站)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
@@ -540,16 +603,85 @@
             <strong>RSOP</strong>: Resultant Set of Policy (最終原則組)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
-            <strong>vMotion</strong>: 虛擬機器零停機即時記憶體熱遷移技術
+            <strong>vMotion</strong>: Live Memory Migration (虛擬機器零停機熱遷移)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
             <strong>DRS</strong>: Distributed Resource Scheduler (分散式資源排程器)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
-            <strong>WORM</strong>: Write Once, Read Many (單次寫入多次讀取不可篡改儲存)
+            <strong>EVC</strong>: Enhanced vMotion Compatibility (跨代 CPU 叢集相容模式)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>WORM</strong>: Write Once, Read Many (單寫多讀不可篡改儲存)
           </div>
           <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
             <strong>AMSI</strong>: Antimalware Scan Interface (反惡意程式掃描介面)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>PPL</strong>: Protected Process Light (受保護程序精簡級，守護 LSASS)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>VBS</strong>: Virtualization-based Security (虛擬化安全隔離防護)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>WDAC</strong>: Windows Defender Application Control (核心層白名單)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>CLM</strong>: Constrained Language Mode (PowerShell 受限語言模式)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>JEA</strong>: Just Enough Administration (PowerShell 最小特權委派)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>WinRM</strong>: Windows Remote Management (遠端管理 WS-Man 協定)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>KQL</strong>: Kusto Query Language (Defender XDR / Sentinel 查詢語法)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>LOLBins</strong>: Living off the Land Binaries (寄生內建合法工具攻擊)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>ZTA</strong>: Zero Trust Architecture (NIST 800-207 零信任架構)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>FIDO2</strong>: Fast Identity Online 2 (無密碼抗釣魚安全金鑰協定)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>WHfB</strong>: Windows Hello for Business (企業版生物/PIN 雙因子憑證)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>AitM</strong>: Adversary-in-the-Middle (中間人釣魚繞過傳統 MFA 攻擊)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>TPM</strong>: Trusted Platform Module (信賴平台安全硬體晶片)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>SIEM</strong>: Security Information and Event Management (資安日誌關聯平台)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>SOAR</strong>: Security Orchestration, Automation, and Response (自動化劇本回應)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>RTO</strong>: Recovery Time Objective (系統容許中斷復原時間上限)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>RPO</strong>: Recovery Point Objective (容許資料遺失時間點上限)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>BCP</strong>: Business Continuity Plan (企業營運持續暨災難演練計畫)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>DLP</strong>: Data Loss Prevention (端點與網路資料外洩防護系統)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>PAM</strong>: Privileged Access Management (特權帳號堡壘機側錄系統)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>JIT</strong>: Just-In-Time Access (限時依需求提權存取原則)
+          </div>
+          <div style="background: var(--bg-subtle); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm);">
+            <strong>F-ISAC</strong>: Financial Information Sharing and Analysis Center (金融資安聯防中心)
           </div>
         </div>
       </div>
@@ -560,7 +692,7 @@
   <!-- Footer -->
   <footer class="footer">
     <p>臺灣集中保管結算所 (TDCC) - OA 及端點資安管理人員 (7職等 初級專員) 備考專用系統</p>
-    <p style="margin-top: 0.35rem; font-size: 0.8rem;">內建 400 題 100% 獨立不重複題庫 (200 選擇題 + 200 問答題) | 模擬實戰終端與虛擬化操作實驗室</p>
+    <p style="margin-top: 0.35rem; font-size: 0.8rem;">內建 400 題 100% 獨立不重複題庫 (200 選擇題 + 200 問答題) | 8 大模組深度講義 | 4 大實戰模擬實驗室 | 全頁英文自動點擊發音 (Web Speech API)</p>
   </footer>
 
   <!-- App Main JavaScript Logic -->

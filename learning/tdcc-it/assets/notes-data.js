@@ -158,5 +158,57 @@ const TDCC_NOTES_DATA = [
         "content": "\n### 一、ISO/IEC 27001:2022 轉版核心變更\n- 控制措施由舊版 114 項精簡整併為四大主題共 **93 項控制措施**：組織 (37項)、人員 (8項)、實體 (14項)、技術 (34項)。\n- **11 項新增控制措施**中金融端點資安重點：\n  - **A.8.12 Data leakage prevention (資料外洩防範)**：端點、網路與雲端 DLP 部署。\n  - **A.8.28 Secure coding (安全程式設計)**：落實 SSDLC 與源碼檢測。\n  - **A.8.16 Monitoring activities (監控活動)**：異常行為分析與日誌稽核。\n\n### 二、金管會「金融資安行動方案 2.0」四大核心策略\n1. **深植資安文化**：提升全員資安意識與個資保護。\n2. **精進資安治理**：強化資安長職能、導入零信任架構藍圖。\n3. **加強資安監控**：深化 SOC 全天候即時監控與威脅獵捕。\n4. **強化資安聯防**：擴大 F-ISAC 威脅情資共享與 F-CERT/F-SOC 跨機構協同應變。\n"
       }
     ]
+  },
+  {
+    "id": "mod-7",
+    "title": "模組七：Windows Server 核心通訊埠、Event ID 鑑識與憑證保護",
+    "subtitle": "AD/VMware 防火牆連接埠矩陣、14 大資安 Event ID、LSASS PPL 與 AD CS 加固",
+    "icon": "fas fa-microchip",
+    "color": "var(--danger-color)",
+    "readTime": "35 分鐘",
+    "sections": [
+      {
+        "title": "7.1 Active Directory、Windows 維運與 VMware 核心通訊埠 (Ports) 矩陣",
+        "content": "\n### 一、筆試與微分段防火牆設定必背 Port 清單\n在設計 Zero Trust Micro-segmentation（微分段）或排查「網域驗證不通 / WinRM 連不上」時，必須精準掌握關鍵協定埠號：\n\n| 通訊埠 (Port) | 協定 (Protocol) | 核心服務名稱 | 集保網域與防火牆管制原則 |\n| :--- | :--- | :--- | :--- |\n| **53** | TCP / UDP | DNS (Domain Name System) | 網域定位核心，OA 電腦僅允許查詢內部授權 AD/DNS 伺服器，阻斷外部 DNS 隧道 (DNS Tunneling)。 |\n| **88** | TCP / UDP | Kerberos v5 Authentication | 申請 TGT 與 Service Ticket 必備，禁用舊式明文 NTLM。 |\n| **123** | UDP | NTP (Network Time Protocol) | 維持全網時鐘誤差 ＜ 5 分鐘，由 PDC Emulator 統籌校時。 |\n| **135** | TCP | RPC Endpoint Mapper | AD 複寫、WMI 與 DCOM 動態埠分配入口（配合高埠範圍 TCP 49152-65535）。 |\n| **389 / 636** | TCP (389/UDP) | LDAP / LDAPS (over TLS) | 查詢 AD 目錄物件；金融合規應停用明文 389 綁定，全面改採憑證加密之 **LDAPS 636**（防 LDAP Relay）。 |\n| **445** | TCP | SMB (Server Message Block) | GPO `SYSVOL` 讀取與檔案共用；**端點對端點預設禁止互通 TCP 445**，徹底截斷勒索軟體橫向擴散！ |\n| **3268 / 3269** | TCP | Global Catalog (GC / GC over SSL) | 跨樹系／多網域全域物件查詢（如 UPN 登入查詢）。 |\n| **5985 / 5986** | TCP | WinRM (HTTP / HTTPS) | PowerShell Remoting 遠端維運通道；企業內網建議啟用 **5986 HTTPS + Kerberos**。 |\n| **3389** | TCP / UDP | RDP (Remote Desktop Protocol) | **Tier 2 OA 電腦預設封鎖**；Tier 0/1 伺服器僅限透過 PAW ＋ 堡壘機 (PAM) 存取。 |\n| **443 / 902 / 8000** | TCP / UDP | vSphere / ESXi vMotion & NFC | vCenter 管理 (443)、ESXi Host Client 與 NFC/VM Console (902)、獨立隔離之 vMotion VLAN (8000)。 |\n"
+      },
+      {
+        "title": "7.2 資安事件鑑識必背 14 大 Windows Event ID 完整對照",
+        "content": "\n### 一、SOC 與 EDR 搜捕高頻關鍵 Event ID\n| Event ID | 所屬日誌 (Log) | 事件含義 (Description) | 資安監控判讀與關鍵指標 (Red Flags) |\n| :--- | :--- | :--- | :--- |\n| **4624** | Security | 成功登入 (Successful Logon) | 重點看 `Logon Type`：**2** (本機互動)、**3** (網路連線/SMB/PsExec)、**10** (RemoteInteractive / RDP)。 |\n| **4625** | Security | 登入失敗 (Failed Logon) | 短時間大量出現且 `Status` 為 `0xC000006A` 代表密碼暴力猜測 (Brute Force) 或 Password Spray。 |\n| **4648** | Security | 使用明確認證登入 (Explicit Credentials) | 常見於 `runas` 或攻擊者拿竊取帳號橫向移動。 |\n| **4672** | Security | 指派特殊權限給新登入 (Special Privileges) | 確認一般 OA 帳號是否異常取得 `SeDebugPrivilege`。 |\n| **4688** | Security | 建立新行程 (Process Creation) | 必透過 GPO 啟用「包含命令列參數 (Command Line)」抓出 Base64 與 LOLBins 參數！ |\n| **4697 / 7045** | Security / System | 安裝新的系統服務 (Service Installed) | 捕捉 PsExec (`PSEXESVC`)、Cobalt Strike 橫向移動植入惡意服務最典型跡證。 |\n| **4720 / 4728 / 4732** | Security | 新增帳號 / 加入全域或本機特權群組 | 偵測攻擊者自建後門帳號或加入 `Domain Admins` / `Administrators`。 |\n| **4768 / 4769** | Security | Kerberos AS-REQ (TGT) / TGS-REQ 要求 | 若出現異常 `RC4-HMAC (0x17)` 加密降級請求，高度懷疑 **Kerberoasting** 或黃金票據！ |\n| **1102 / 104** | Security / System | 稽核日誌遭清除 (Audit Log Cleared) | 攻擊者消除入侵足跡之極高風險警報（Severity Critical）。 |\n| **4104** | PowerShell Operational | 腳本區塊記錄 (Script Block Logging) | 直接記錄解混淆後真正執行之惡意 PowerShell 原始碼，無檔案攻擊剋星！ |\n| **Sysmon ID 1 / 3 / 11** | Microsoft-Windows-Sysmon | 行程含雜湊 (1)、網路外連 (3)、檔案寫入 (11) | 補齊標準 Security 日誌缺少檔案 Hash 與外連連線之細粒度監控。 |\n"
+      },
+      {
+        "title": "7.3 Windows 憑證防竊：LSASS PPL、Credential Guard 與停用 WDigest",
+        "content": "\n### 一、為什麼黑客總愛攻擊 LSASS 記憶體？\n`lsass.exe` (Local Security Authority Subsystem Service) 負責本機與網域身分驗證，會在記憶體快取 NTLM Hash 與 Kerberos TGT 票據。工具如 Mimikatz 常藉由 `SeDebugPrivilege` 讀取 `lsass.exe` 記憶體竊取憑證（Dump Credentials）並發動 Pass-the-Hash (PtH) 橫向擴散。\n\n### 二、三層縱深記憶體防護基線\n1. **停用 WDigest 明文憑證快取**：確保機碼 `HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest` 下 `UseLogonCredential = 0`（Windows 10/11 預設為 0，但仍需以 GPO 防範攻擊者改回 1）。\n2. **啟用 LSA Protection (RunAsPPL)**：透過設定 `RunAsPPL = 1` 將 `lsass.exe` 升格為 **Protected Process Light (PPL)**，除非具備微軟簽章的受保護核心驅動，否則連本機 SYSTEM 與 Administrator 都無法注入或傾印 LSASS 記憶體。\n3. **啟用 Windows Defender Credential Guard**：利用 **VBS (Virtualization-based Security)** 與 Hyper-V 硬體隔離建立「安全容器 (Isolated User Mode)」，將 NTLM Hash 與 Kerberos TGT 直接鎖在獨立虛擬微容器內，徹底免疫作業系統核心層級之記憶體傾印攻擊！\n"
+      },
+      {
+        "title": "7.4 Active Directory Certificate Services (AD CS) 憑證風險防禦",
+        "content": "\n### 一、AD CS 為何成為現代網域滲透破口 (ESC1 ~ ESC8)？\n許多企業內部部署 AD CS 頒發電腦與使用者憑證以支援 Wi-Fi / VPN / LDAPS，若「憑證範本 (Certificate Template)」權限設定過度寬鬆，一般 OA 員工即可偽造 Domain Admin 憑證登入全網域！\n- **ESC1 (Enrollee Supplies Subject)**：允許低權限帳號申請憑證時自行填寫 Subject Alternative Name (SAN) 冒充管理員 UPN。\n- **ESC8 (NTLM Relay to AD CS Web Enrollment)**：利用 `http://<CA>/certsrv/` 未強制 HTTPS / EPA (Extended Protection for Authentication) 漏洞，將網域控制站機器帳戶的認證中繼轉送去核發 DC 憑證，瞬間攻陷全網域！\n\n### 二、集保企業憑證安全加固準則\n1. 全面檢視所有已發布之 Certificate Templates，移除不必要的 `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` 屬性，或強制要求憑證管理員核准 (CA Certificate Manager Approval)。\n2. 停用不需要的 HTTP Web Enrollment (`/certsrv`)，或強制僅允許 HTTPS 搭配 EPA 防護。\n3. 定期使用工具如 `Locksmith` 或 `Certify` 稽核 AD CS 範本安全性。\n"
+      }
+    ]
+  },
+  {
+    "id": "mod-8",
+    "title": "模組八：集保業務全景、3-2-1-1-0 不可變備份與 BCP/DR 面試實務",
+    "subtitle": "TDCC 核心業務隔離、WORM 不可變儲存、Active-Active 雙活與證照考官必問解析",
+    "icon": "fas fa-building-shield",
+    "color": "var(--primary-color)",
+    "readTime": "35 分鐘",
+    "sections": [
+      {
+        "title": "8.1 臺灣集保結算所 (TDCC) 核心系統認知與雙網安全架構",
+        "content": "\n### 一、集保結算所之核心角色與數位服務全景\n臺灣集中保管結算所 (Taiwan Depository & Clearing Corporation, TDCC) 屬於我國證券期貨暨金融市場核心後台機構（資安法 **A 級關鍵基礎設施**）：\n- **證券與衍生性商品**：負責全臺上市、上櫃、興櫃有價證券、短期票券與期貨之帳簿劃撥結算交割與無實體保管。\n- **基金暨綜合數位平台**：維運 **境外基金資訊觀測站 (FundClear)**、**股東會電子投票平台 (股票e票通 / eVoting)**、**集保e存摺 (ePASSBOOK)** 及 **防制洗錢及打擊資恐查詢系統 (AML Screening)**。\n\n### 二、OA 端點與核心結算主機之邏輯／實體安全隔離\n1. **嚴格網路分區 (Network Segmentation)**：一般員工收信上網之 **OA 辦公區 (Tier 2)**、對外服務之 **DMZ 區**、與後台核心結算系統之 **Production Core Zone** 之間採多層次世代防火牆與資料單向/代理閘道隔絕。\n2. **跳板與特權稽核 (PAM)**：OA 端點無法直連核心系統後台，必須經過 PAW 特權工作站與堡壘機錄影全程側錄稽核。\n"
+      },
+      {
+        "title": "8.2 勒索軟體最終防線：3-2-1-1-0 備份原則與不可變動儲存 (WORM)",
+        "content": "\n### 一、為何傳統 3-2-1 備份仍可能被勒索軟體全滅？\n現代勒索攻擊（如 LockBit, BlackCat）進入內網潛伏期會優先鎖定並刪除 Veeam / Windows Backup 的線上 NAS 備份檔及磁碟陰影複本 (`vssadmin delete shadows`)。因此金融業全面升級為 **`3-2-1-1-0` 黃金原則**：\n- **3 份資料複本**：1 份線上生產資料 ＋ 至少 2 份備份複本。\n- **2 種不同儲存媒體**：如企業級 NVMe/SAN 陣列 ＋ LTO 磁帶或物件儲存。\n- **1 份異地存放 (Offsite)**：置於異地備援機房，防範機房火災、地震等實體區域災害。\n- **1 份離線／不可變動儲存 (Offline / Immutable WORM)**：**最關鍵防線！** 採用硬化 Linux 儲存庫 (Hardened Repository) 或雲端/物件鎖 (`Object Lock WORM - Write Once, Read Many`)。在保留期限屆滿前，**連最高權限 Storage Admin 與 Root 都無法刪除或加密篡改備份檔**！\n- **0 錯誤復原驗證 (Zero Errors with SureBackup)**：定期自動化將備份掛載進隔離沙盒開機測試資料庫與 AD 服務，確保緊急復原時保證「100% 拿得出來、開得起來」。\n\n### 二、Active Directory 專屬災難還原機制\n1. **AD 資源回收筒 (AD Recycle Bin)**：必預先啟用，誤刪重要 OU 或員工帳號時可在保留期 (Tombstone Lifetime 預設 180 天) 內無損還原全部屬性與群組成員資格。\n2. **DSRM (目錄服務還原模式)**：**Authoritative Restore（權威還原）** 透過 `ntdsutil` 提升物件版本序號 (USN)，強制把還原出來的正確物件覆寫複寫到全網所有 DC；**Non-authoritative Restore（非權威還原）** 則讓還原的 DC 乖乖從其他健康 DC 追趕最新異動。\n"
+      },
+      {
+        "title": "8.3 營運持續計畫 (BCP)、RTO / RPO 分級與雙活機房切換演練",
+        "content": "\n### 一、RTO 與 RPO 金融實務指標定義\n- **RPO (Recovery Point Objective，復原點目標)**：「容許流失多少時間內的資料量？」（決策備份/同步頻率，核心結算帳務通常要求 RPO ≈ 0，採同步鏡像寫入）。\n- **RTO (Recovery Time Objective，復原時間目標)**：「系統中斷後必須在多久時間內恢復服務？」（決策架構高可用，如 vSphere HA / Active-Active 雙活叢集與資安法重大事件 36 小時復原上限）。\n\n### 二、年度社交工程演練與 BCP 斷網演練重點\n- 集保每年辦理兩次以上全體員工偽釣魚信件演練（檢核點開連結與輸入帳密比率），針對重複點擊人員提供再教育並調高 MFA 與郵件告警強度。\n- 異地備援切換 Runbook（含 DNS TTL 事先調低為 60~300 秒、AD PDC 切換與防火牆路由導流）需定期實地不預警演練。\n"
+      },
+      {
+        "title": "8.4 微軟證照實務重點 (AZ-800/801, SC-200/300) 與面試高頻追問指南",
+        "content": "\n### 一、簡章尤佳條件對應之實務能力檢核\n1. **Windows Server 混合雲與高可用 (AZ-800 / AZ-801)**：熟悉 Failover Cluster、Storage Spaces Direct、Azure Arc / Entra Connect、Windows LAPS 與 Kerberos/DFS-R 複寫。\n2. **Microsoft Defender XDR / Sentinel (SC-200) & 身分治理 (SC-300)**：熟練 KQL 威脅搜捕、Conditional Access 條件式存取設計與 PIM (Privileged Identity Management) JIT 限時提權。\n\n### 二、口試／實務情境追問標準回答示範\n- **Q1：若早晨 8:45 股市開盤前收到 EDR 警報，某股務部門同仁電腦執行混淆 PowerShell 並嘗試連線外網 IP，如何應變？**\n  - **標準回答架構**：(1) **1 分鐘內鎖定止血**：不拔電源保留 RAM 記憶體，立刻在 EDR 下達 `Host Isolation` 網路隔離阻斷橫向擴散；(2) **鑑識定性**：經由安全控制通道檢視 Process Tree 與 Event `4688/4104`，並從郵件閘道與 DNS 日誌查出最初入口與 IOC Hash；(3) **全網搜捕與通報**：透過 KQL 執行 Fleet Hunt 清查是否有其他受害主機，評估影響範圍並依規定時間向 CISO 與金管會／F-ISAC 完成應變通報。\n- **Q2：vMotion 執行失敗常見四大卡關原因與排查手順？**\n  - **標準回答架構**：依序檢查 (1) **共儲一致性**：兩台 ESXi 是否能同時讀寫同一份 SAN Datastore LUN；(2) **CPU 相容性**：不同世代 Intel Xeon 必須在叢集啟用 **EVC (Enhanced vMotion Compatibility)**；(3) **網路與 Portgroup**：來源與目的主機必須具備相同名稱的 VM Network Portgroup 且專屬 vMotion VMkernel 網卡 (TCP 8000) MTU 1500/9000 一致互通；(4) **掛載衝突**：檢查 VM 是否掛著本機主機光碟機 (`Client Device ISO`) 未卸載！\n"
+      }
+    ]
   }
 ];

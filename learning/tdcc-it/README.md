@@ -43,9 +43,9 @@ tdcc-it/
 ├── assets/
 │   ├── style.css                # 現代金融科技風格響應式樣式表
 │   ├── quiz-data.js             # 400 題 100% 獨立不重複題庫 (200 選擇 + 200 問答)
-│   ├── notes-data.js            # 6 大模組核心講義 (24 個深入實務小節)
+│   ├── notes-data.js            # 8 大模組核心講義 (32 個深入實務小節)
 │   ├── sim-data.js              # 四大實務操作實驗室資料庫與互動邏輯
-│   └── speak.js                 # Web Speech API 雙語專有名詞與題目朗讀引擎
+│   └── speak.js                 # Web Speech API 全頁自動英文發音 (🔊)＋雙語朗讀＋劃詞發音引擎
 └── scripts/
     ├── verify_tdcc.py           # 系統自動化完整性與 SHA-256 不重複檢核腳本
     └── build_notes.py           # 講義編譯腳本
@@ -78,22 +78,29 @@ tdcc-it/
   - ESXi 雙節點叢集資源動態儀表（CPU/RAM 負載條與告警）。
   - 完整展示 vMotion 四階段核心運作機制（Pre-copy、Dirty page sync、Quiesce switchover、GARP 廣播），業務 0 秒中斷！
 
-### 3. 📚 六大核心考點講義 (`assets/notes-data.js`)
+### 3. 📚 八大核心考點講義 (`assets/notes-data.js`)
 - **模組一**：Active Directory 企業網域服務與權限安全架構 (樹系邊界、FSMO、Kerberos、Tier 0/1/2)
-- **模組二**：GPO 群組原則管理、加固原則與安全基線 (LSDOU、WORM、PowerShell v2 停用、LAPS)
-- **模組三**：PowerShell 自動化維運與端點鑑識技術 (Get-WinEvent、腳本區塊審核、JEA 充要管理)
+- **模組二**：GPO 群組原則管理、加固原則與安全基線 (LSDOU、WDAC/AppLocker、WMI 篩選器、進階稽核)
+- **模組三**：PowerShell 自動化維運與端點鑑識技術 (Get-WinEvent、CLM 受限語言、JEA 充要管理)
 - **模組四**：VMware vSphere 8.x / ESXi 虛擬化平台管理 (vMotion、DRS、HA 心跳、快照鏈原理解析)
-- **模組五**：OA 端點資安防禦 (EDR/XDR、Credential Guard、AMSI、勒索軟體橫向阻斷)
-- **模組六**：零信任架構、身分治理與金融資安法規 (金管會行動方案 2.0、資安法 A 級、ISO 27001)
+- **模組五**：OA 端點資安防禦 (EDR/XDR、KQL 威脅搜捕、LOLBins 防禦、端點 DLP)
+- **模組六**：零信任架構、身分治理與金融資安法規 (金管會行動方案 2.0、資安法 A 級、30 分鐘通報、ISO 27001:2022)
+- **模組七**：Windows Server 核心通訊埠 (Ports)、14 大 Event ID 鑑識矩陣、LSASS PPL / Credential Guard 與 AD CS 加固
+- **模組八**：臺灣集保結算所核心業務全景 (ePASSBOOK / eVoting / FundClear / AML)、`3-2-1-1-0` WORM 不可變備份、BCP/DR 雙活架構與面試追問指南
 
-### 4. ⏱️ 模擬筆試考場 (Mock Exam)
+### 4. 🔊 全頁英文自動點擊發音與劃詞朗讀 (`assets/speak.js`)
+- **全域自動掃描注入**：透過 `MutationObserver` 即時偵測講義、題庫、實驗室與秘笈中的英文詞組與專有名詞，自動掛載 `🔊` 發音按鈕，點英文單字或 `🔊` 即可收聽美式英語標準發音。
+- **工程與資安縮寫字典**：內建 TDCC, FSMO, KDC, WDAC, LSASS, LOLBins, vMotion, FIDO2, WORM, DSRM 等專用詞發音優化。
+- **劃詞朗讀＋語速控制**：滑鼠反白選取英文自動跳出「🔊 朗讀所選英文」氣泡，支援頂部 `0.88x / 1.0x` 語速切換與一鍵靜音停止。
+
+### 5. ⏱️ 模擬筆試考場 (Mock Exam)
 - 嚴格依照簡章比例：選擇題 50% (25 題，每題 2 分) + 問答題 50% (2 題，每題 25 分)。
 - 滿分 100 分，倒數計時 60 分鐘，動態抽題，交卷即時評分產出成績單與雷達診斷報告。
 
-### 5. 🎯 考前衝刺秘笈 (Cheat Sheets)
+### 6. 🎯 考前衝刺秘笈 (Cheat Sheets)
 - **80% 高分問答三部曲答題骨幹**（核心原理 40% + 實務配置與指令 30% + 高可用與合規 30%）。
-- **金融資安法規與 OA 端點基線對照表**。
-- **考場必備 30 個高頻核心英文縮寫速記庫**。
+- **金融資安法規與 OA 端點基線對照表** ＋ **關鍵通訊埠 (Ports) 與 Event ID 搶分對照表** ＋ **集保核心平台與 3-2-1-1-0 備份表**。
+- **考場必備 36 個高頻核心英文縮寫速記庫**（點擊即聽英文發音）。
 
 ---
 
